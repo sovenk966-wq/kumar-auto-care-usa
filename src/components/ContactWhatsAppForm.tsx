@@ -55,9 +55,9 @@ export function ContactWhatsAppForm() {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+          className="flex items-start gap-2.5 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-medium text-slate-900"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
           <span>{error}</span>
         </div>
       )}
@@ -68,11 +68,13 @@ export function ContactWhatsAppForm() {
             htmlFor="contact-name"
             className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700"
           >
-            Name <span className="text-red-600">*</span>
+            Name <span className="text-blue-700">*</span>
           </label>
           <input
             id="contact-name"
+            name="name"
             type="text"
+            autoComplete="name"
             required
             value={name}
             onChange={(e) => {
@@ -80,7 +82,7 @@ export function ContactWhatsAppForm() {
               setError(null);
             }}
             placeholder="Your name"
-            className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20"
+            className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
           />
         </div>
 
@@ -89,12 +91,14 @@ export function ContactWhatsAppForm() {
             htmlFor="contact-phone"
             className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700"
           >
-            Phone <span className="text-red-600">*</span>
+            Phone <span className="text-blue-700">*</span>
           </label>
           <input
             id="contact-phone"
+            name="phone"
             type="tel"
             inputMode="tel"
+            autoComplete="tel"
             required
             value={phone}
             onChange={(e) => {
@@ -102,7 +106,7 @@ export function ContactWhatsAppForm() {
               setError(null);
             }}
             placeholder="(848) 000-0000"
-            className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20"
+            className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
           />
         </div>
       </div>
@@ -120,11 +124,13 @@ export function ContactWhatsAppForm() {
           </label>
           <input
             id="contact-email"
+            name="email"
             type="email"
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="your@email.com"
-            className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20"
+            className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
           />
         </div>
 
@@ -137,9 +143,10 @@ export function ContactWhatsAppForm() {
           </label>
           <select
             id="contact-category"
+            name="category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20"
+            className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
           >
             {SERVICE_CATEGORIES.map((cat) => (
               <option key={cat.slug} value={cat.name}>
@@ -156,10 +163,11 @@ export function ContactWhatsAppForm() {
           htmlFor="contact-message"
           className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700"
         >
-          Message <span className="text-red-600">*</span>
+          Message <span className="text-blue-700">*</span>
         </label>
         <textarea
           id="contact-message"
+          name="message"
           rows={4}
           required
           value={message}
@@ -168,14 +176,14 @@ export function ContactWhatsAppForm() {
             setError(null);
           }}
           placeholder="How can we help you?"
-          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-950 placeholder:text-slate-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20"
+          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
         />
       </div>
 
       <div className="flex flex-col gap-3 pt-1 sm:flex-row">
         <button
           type="submit"
-          className="flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-2xl bg-green-600 px-5 text-sm font-extrabold text-white shadow-lg shadow-green-700/20 transition-all hover:bg-green-700 active:scale-[0.99] cursor-pointer sm:text-base"
+          className="flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-700 px-5 text-sm font-extrabold text-white shadow-lg shadow-blue-900/15 transition-all hover:bg-blue-800 active:scale-[0.99] cursor-pointer sm:text-base"
         >
           <WhatsAppIcon className="h-5 w-5" />
           <span>Send on WhatsApp</span>
@@ -184,24 +192,24 @@ export function ContactWhatsAppForm() {
 
         <a
           href={mailtoUrl}
-          className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50"
+          className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-900 transition-colors hover:border-blue-300 hover:bg-blue-50/40"
         >
-          <Mail className="h-4 w-4 text-red-600" />
+          <Mail className="h-4 w-4 text-blue-700" />
           <span>Send via Email</span>
         </a>
       </div>
 
       {readyUrl && (
-        <div className="flex flex-col gap-2 rounded-2xl border border-green-200 bg-green-50 p-4 text-sm text-green-900 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 rounded-2xl border border-blue-200 bg-blue-50/80 p-4 text-sm text-slate-900 sm:flex-row sm:items-center sm:justify-between">
           <span className="inline-flex items-center gap-2 font-semibold">
-            <CheckCircle2 className="h-4.5 w-4.5 text-green-600" />
+            <CheckCircle2 className="h-4.5 w-4.5 text-blue-700" />
             Ready to send on WhatsApp!
           </span>
           <a
             href={readyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-bold text-green-700 underline hover:text-green-800"
+            className="font-bold text-blue-700 underline hover:text-blue-800"
           >
             Open WhatsApp →
           </a>

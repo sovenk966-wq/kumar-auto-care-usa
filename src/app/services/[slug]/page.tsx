@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, Clock, Phone } from "lucide-react";
+import { ArrowRight, ChevronRight, Clock, Phone } from "lucide-react";
 import { BUSINESS } from "@/data/business";
 import { getCategoryBySlug, SERVICE_CATEGORIES } from "@/data/services";
 import { ServiceBookingFlow } from "@/components/ServiceBookingFlow";
@@ -27,8 +27,8 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${category.headline} | Book via WhatsApp`,
-    description: `${category.intro} Select from ${category.services.length} services and send your booking directly on WhatsApp (${BUSINESS.phoneDisplay}).`,
+    title: `${category.headline} in New Jersey | Book Online`,
+    description: `${category.intro} Select from ${category.services.length} services and confirm directly on WhatsApp (${BUSINESS.phoneDisplay}).`,
     alternates: {
       canonical: `/services/${category.slug}`,
     },
@@ -59,6 +59,10 @@ export default async function ServiceCategoryPage({
   if (!category) {
     notFound();
   }
+
+  const otherCategories = SERVICE_CATEGORIES.filter(
+    (item) => item.slug !== category.slug
+  );
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -123,63 +127,71 @@ export default async function ServiceCategoryPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      {/* Category Hero */}
-      <section className="relative overflow-hidden bg-[#0B0F17] text-white">
-        <Image
-          src={category.image}
-          alt={category.imageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F17] via-[#0B0F17]/90 to-[#0B0F17]/55" />
-
-        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      {/* Split Executive Category Hero Card */}
+      <section className="bg-grid-slate border-b border-slate-200 bg-white py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Breadcrumb"
-            className="mb-4 flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-400"
+            className="mb-5 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-500"
           >
-            <Link href="/" className="hover:text-white">
+            <Link href="/" className="hover:text-slate-900">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5" />
-            <Link href="/services" className="hover:text-white">
+            <Link href="/services" className="hover:text-slate-900">
               Services
             </Link>
             <ChevronRight className="h-3.5 w-3.5" />
-            <span className="text-amber-400">{category.name}</span>
+            <span className="text-blue-700">{category.name}</span>
           </nav>
 
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                <CategoryIcon name={category.iconName} className="h-3.5 w-3.5" />
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-700">
+                <CategoryIcon
+                  name={category.iconName}
+                  className="h-3.5 w-3.5"
+                />
                 <span>{category.badge}</span>
               </div>
-              <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+              <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
                 {category.headline}
               </h1>
-              <p className="mt-2 text-sm font-bold uppercase tracking-[0.14em] text-red-400">
+              <p className="mt-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-700">
                 {category.subtitle}
               </p>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
                 {category.intro}
               </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href={`tel:${BUSINESS.phoneTel}`}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-900 shadow-2xs hover:border-blue-300"
+                >
+                  <Phone className="h-4 w-4 text-blue-700" />
+                  <span>Call {BUSINESS.phoneDisplay}</span>
+                </a>
+                <span className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 text-xs font-bold text-slate-700">
+                  <Clock className="h-4 w-4 text-blue-700" />
+                  <span>{category.services.length} Selectable Services</span>
+                </span>
+              </div>
             </div>
 
-            <div className="flex shrink-0 flex-wrap items-center gap-3">
-              <a
-                href={`tel:${BUSINESS.phoneTel}`}
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20"
-              >
-                <Phone className="h-4 w-4 text-amber-400" />
-                <span>Call {BUSINESS.phoneDisplay}</span>
-              </a>
-              <span className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-white/10 bg-black/30 px-4 text-xs font-medium text-slate-200">
-                <Clock className="h-4 w-4 text-amber-400" />
-                <span>{category.services.length} Services</span>
-              </span>
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-[#0B1220] p-2 shadow-lg">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl">
+                  <Image
+                    src={category.image}
+                    alt={category.imageAlt}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 480px"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -195,6 +207,54 @@ export default async function ServiceCategoryPage({
       >
         <ServiceBookingFlow category={category} />
       </Suspense>
+
+      {/* Related Service Divisions for Internal SEO Linking */}
+      <section className="border-t border-slate-200 bg-white py-14 pb-28 lg:pb-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 flex items-center justify-between">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue-700">
+                Explore More
+              </span>
+              <h2 className="mt-0.5 font-display text-xl font-extrabold text-slate-950 sm:text-2xl">
+                Other Automotive Divisions at {BUSINESS.shortName}
+              </h2>
+            </div>
+            <Link
+              href="/services"
+              className="text-xs font-bold text-blue-700 hover:underline sm:text-sm"
+            >
+              View All →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {otherCategories.map((other) => (
+              <Link
+                key={other.slug}
+                href={`/services/${other.slug}`}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 transition-all hover:border-blue-300 hover:bg-white hover:shadow-md"
+              >
+                <div>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-white text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white">
+                    <CategoryIcon name={other.iconName} className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-3.5 font-display text-base font-extrabold text-slate-950 group-hover:text-blue-700">
+                    {other.name}
+                  </h3>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                    {other.cardSummary}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-blue-700">
+                  <span>{other.services.length} Services</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -4,37 +4,27 @@ import Link from "next/link";
 import {
   ArrowRight,
   Award,
+  Car,
   CheckCircle2,
   Clock,
+  FileCheck2,
+  KeyRound,
+  ListChecks,
   Mail,
+  MapPin,
   MousePointerClick,
   Phone,
   ShieldCheck,
-  Sparkles,
-  Users,
-  ListChecks,
+  SprayCan,
 } from "lucide-react";
-import { BUSINESS, FAQS } from "@/data/business";
-import { SERVICE_CATEGORIES } from "@/data/services";
+import { BUSINESS, FAQS, NJ_REGIONS } from "@/data/business";
+import { SERVICE_CATEGORIES, TOTAL_SUB_SERVICES } from "@/data/services";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import { ServiceCategoryCard } from "@/components/ServiceCategoryCard";
+import { HeroQuickBookCard } from "@/components/HeroQuickBookCard";
 import { QuickBookingLauncher } from "@/components/QuickBookingLauncher";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-
-function ValueIcon({ name }: { name: "shield" | "award" | "sparkles" | "users" }) {
-  const cls = "h-5 w-5 text-amber-400";
-  switch (name) {
-    case "shield":
-      return <ShieldCheck className={cls} />;
-    case "award":
-      return <Award className={cls} />;
-    case "sparkles":
-      return <Sparkles className={cls} />;
-    case "users":
-      return <Users className={cls} />;
-  }
-}
 
 export default function HomePage() {
   const faqSchema = {
@@ -60,145 +50,188 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#0B0F17] text-white">
-        <Image
-          src="/images/hero-auto-care.jpg"
-          alt="Modern spotless New Jersey automotive care studio featuring luxury SUV and sedan"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center opacity-70"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F17] via-[#0B0F17]/85 to-[#0B0F17]/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F17] via-transparent to-[#0B0F17]/40" />
-
-        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8 lg:pb-28 lg:pt-24">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-amber-300 backdrop-blur-sm">
-              <Award className="h-3.5 w-3.5" />
-              <span>{BUSINESS.yearsExperience} Years Serving New Jersey</span>
-            </div>
-
-            <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[58px]">
-              New Jersey&apos;s Complete{" "}
-              <span className="text-red-500">Auto Care</span> — All In One Place.
-            </h1>
-
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-              {BUSINESS.servicesSubtitle} From NJ DMV paperwork and Buy · Sell ·
-              Trade · Finance to Auto Body &amp; Paint, Auto Glass, and Car Key
-              Making — pick your service and book straight on WhatsApp.
-            </p>
-
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a
-                href="#services"
-                className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-2xl bg-red-600 px-6 text-base font-extrabold text-white shadow-xl shadow-red-900/40 transition-all hover:bg-red-700 active:scale-[0.98]"
-              >
-                <span>Choose a Service</span>
-                <ArrowRight className="h-5 w-5" />
-              </a>
-              <a
-                href={buildGeneralWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl border border-green-400/40 bg-green-600 px-6 text-base font-extrabold text-white shadow-xl shadow-green-950/40 transition-all hover:bg-green-700 active:scale-[0.98]"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                <span>WhatsApp {BUSINESS.phoneDisplay}</span>
-              </a>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-300 sm:text-sm">
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-4 w-4 text-amber-400" />
-                {BUSINESS.hoursCompact}
-              </span>
-              <a
-                href={`tel:${BUSINESS.phoneTel}`}
-                className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-amber-300"
-              >
-                <Phone className="h-4 w-4 text-red-400" />
-                Call {BUSINESS.phoneDisplay}
-              </a>
-            </div>
-          </div>
-
-          {/* Trust Metrics Bar */}
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:mt-16">
-            {BUSINESS.highlights.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-4 backdrop-blur-md"
-              >
-                <span className="font-display text-2xl font-extrabold text-amber-400 sm:text-3xl">
-                  {item.value}
-                </span>
-                <span className="mt-1 block text-xs font-medium text-slate-200 sm:text-sm">
-                  {item.label}
-                </span>
+      {/* SECTION 1: EXECUTIVE SPLIT BENTO HERO */}
+      <section className="bg-grid-slate border-b border-slate-200/80 bg-[#F8FAFC]">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            {/* Left Column: Value Proposition + KPI Cards */}
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3.5 py-1.5 text-xs font-bold tracking-wide text-blue-700 shadow-2xs">
+                <Award className="h-3.5 w-3.5 text-blue-700" />
+                <span>{BUSINESS.yearsExperience} Years Serving All of New Jersey</span>
               </div>
-            ))}
+
+              <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-slate-950 sm:text-5xl lg:text-[52px]">
+                New Jersey&apos;s Complete{" "}
+                <span className="text-blue-700">Auto Care</span> &amp; DMV
+                Service Center.
+              </h1>
+
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                {BUSINESS.servicesSubtitle} Choose from NJ DMV Paperwork, Buy ·
+                Sell · Trade · Finance, Auto Body &amp; Paint, OEM Auto Glass,
+                and Smart Car Key Making — select your service online and confirm
+                directly via WhatsApp.
+              </p>
+
+              {/* Quick Trust Pill Row */}
+              <div className="mt-5 flex flex-wrap gap-2">
+                {[
+                  "All Makes & Models",
+                  "Direct Insurance Claims",
+                  "Mobile Glass Available",
+                  "Free Collision Estimates",
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5 text-blue-700" />
+                    <span>{tag}</span>
+                  </span>
+                ))}
+              </div>
+
+              {/* Dual Primary Actions */}
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href="#services"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-blue-700 px-6 text-base font-extrabold text-white shadow-lg shadow-blue-900/15 transition-all hover:bg-blue-800 active:scale-[0.98]"
+                >
+                  <span>Select a Service</span>
+                  <ArrowRight className="h-4.5 w-4.5" />
+                </a>
+                <a
+                  href={buildGeneralWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-2xl border border-slate-300 bg-white px-6 text-base font-extrabold text-slate-950 shadow-2xs transition-all hover:border-blue-300 hover:bg-blue-50/40 active:scale-[0.98]"
+                >
+                  <WhatsAppIcon className="h-5 w-5 text-blue-700" />
+                  <span>WhatsApp {BUSINESS.phoneDisplay}</span>
+                </a>
+              </div>
+
+              {/* 4 Structured KPI Mini-Cards */}
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {BUSINESS.highlights.map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-2xs"
+                  >
+                    <span className="font-display text-2xl font-extrabold text-slate-950">
+                      {item.value}
+                    </span>
+                    <span className="mt-0.5 block text-[11px] font-semibold leading-snug text-slate-500">
+                      {item.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Column: Framed Editorial Photo Card + Interactive Quick-Book Card */}
+            <div className="space-y-4 lg:col-span-6">
+              <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-[#0B1220] p-2.5 shadow-xl shadow-slate-900/10">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl">
+                  <Image
+                    src="/images/hero-auto-care.jpg"
+                    alt="Modern spotless New Jersey automotive care studio featuring luxury SUV and sedan"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 620px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220]/85 via-transparent to-transparent" />
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0B1220]/85 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
+                      <ShieldCheck className="h-4 w-4 text-blue-400" />
+                      <span>Trusted New Jersey Automotive Hub</span>
+                    </span>
+                    <a
+                      href={`tel:${BUSINESS.phoneTel}`}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-white/95 px-3 py-1.5 text-xs font-extrabold text-slate-950 shadow-xs"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-blue-700" />
+                      <span>{BUSINESS.phoneDisplay}</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <HeroQuickBookCard />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3-STEP BOOKING STRIP */}
-      <section className="relative z-10 -mt-6 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 sm:p-7">
-          <div className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+      {/* SECTION 2: 3-STEP CONNECTED BOOKING PROCESS CARDS */}
+      <section className="border-b border-slate-200/80 bg-white py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-red-600">
-                Simple 3-Step Booking
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue-700">
+                How Online Booking Works
               </span>
-              <h2 className="font-display text-xl font-extrabold text-slate-950 sm:text-2xl">
-                Book your automotive service in under 60 seconds
+              <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
+                Three simple steps from selection to WhatsApp confirmation
               </h2>
             </div>
-            <span className="text-xs font-semibold text-slate-500">
-              No account or login required
-            </span>
+            <Link
+              href="/book"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 hover:underline"
+            >
+              <span>Launch Full Booking Wizard</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {[
               {
-                step: "01",
-                title: "Click a Category",
-                desc: "Tap DMV Services, Buy/Sell/Finance, Body & Paint, Auto Glass, or Car Key Making.",
-                icon: <MousePointerClick className="h-5 w-5 text-red-600" />,
+                step: "Step 01",
+                title: "Click Any Service Division",
+                desc: "Open DMV Services, Buy · Sell · Trade · Finance, Auto Body & Paint, Auto Glass, or Car Key Making.",
+                meta: "5 dedicated service hubs",
+                icon: <MousePointerClick className="h-5 w-5 text-blue-700" />,
               },
               {
-                step: "02",
-                title: "Select Your Service(s)",
-                desc: "Choose one or multiple services you need and enter your name, number & vehicle info.",
-                icon: <ListChecks className="h-5 w-5 text-amber-600" />,
+                step: "Step 02",
+                title: "Check Specific Services & Info",
+                desc: "Select one or multiple services inside that division and enter your name, phone number, and vehicle.",
+                meta: `${TOTAL_SUB_SERVICES} individual options`,
+                icon: <ListChecks className="h-5 w-5 text-blue-700" />,
               },
               {
-                step: "03",
-                title: "Continue to WhatsApp",
-                desc: "Tap Continue to open WhatsApp with your complete request ready to send straight to us.",
-                icon: <WhatsAppIcon className="h-5 w-5 text-green-600" />,
+                step: "Step 03",
+                title: "Continue Straight to WhatsApp",
+                desc: "Your complete request opens pre-formatted in WhatsApp directly to our team at 848-283-1221.",
+                meta: "No login or upfront payment",
+                icon: <WhatsAppIcon className="h-5 w-5 text-blue-700" />,
               },
             ].map((item) => (
               <div
                 key={item.step}
-                className="flex items-start gap-3.5 rounded-2xl border border-slate-100 bg-slate-50 p-4"
+                className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-[#F8FAFC] p-6 transition-all hover:border-blue-200 hover:bg-white hover:shadow-md"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-slate-200/70">
-                  {item.icon}
-                </span>
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400">
-                    Step {item.step}
-                  </span>
-                  <h3 className="font-display text-base font-extrabold text-slate-950">
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-blue-100 bg-white shadow-2xs">
+                      {item.icon}
+                    </span>
+                    <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-blue-700">
+                      {item.step}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 font-display text-lg font-extrabold text-slate-950">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {item.desc}
                   </p>
+                </div>
+                <div className="mt-5 border-t border-slate-200/80 pt-3 text-xs font-bold text-slate-500">
+                  {item.meta}
                 </div>
               </div>
             ))}
@@ -206,150 +239,294 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SERVICE CATEGORIES SHOWCASE */}
+      {/* SECTION 3: ALL 5 SERVICE DIVISIONS SHOWCASE */}
       <section
         id="services"
         className="scroll-mt-20 mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
       >
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-red-600">
-              Our 5 Service Divisions
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
+              Our 5 Specialist Divisions
             </span>
             <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-              Select a category to view &amp; book services
+              Select a category card to view &amp; book services
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Tap any category below to open all available services, pick what
-              you need, and send your details straight to our WhatsApp.
+              Every card below opens a dedicated service catalog where you can
+              check multiple options and submit your request directly on
+              WhatsApp.
             </p>
           </div>
           <Link
             href="/services"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-red-600 hover:text-red-700"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-900 shadow-2xs transition-colors hover:border-blue-300 hover:text-blue-700"
           >
-            <span>Search all 46 services</span>
+            <span>Search All {TOTAL_SUB_SERVICES} Services</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        {/* Balanced 2 + 3 Editorial Grid */}
+        {/* 2 Featured Wide Cards + 3 Cards Row */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {featuredCategories.map((category) => (
+          {featuredCategories.map((category, idx) => (
             <ServiceCategoryCard
               key={category.slug}
               category={category}
+              index={idx}
               featured
             />
           ))}
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {secondaryCategories.map((category) => (
-            <ServiceCategoryCard key={category.slug} category={category} />
+          {secondaryCategories.map((category, idx) => (
+            <ServiceCategoryCard
+              key={category.slug}
+              category={category}
+              index={idx + 2}
+            />
           ))}
         </div>
 
-        {/* Interactive Quick Launcher */}
-        <div className="mt-12">
+        {/* Interactive Service Matrix Card */}
+        <div className="mt-14">
           <QuickBookingLauncher />
         </div>
       </section>
 
-      {/* ABOUT & CORE VALUES SECTION */}
-      <section className="bg-[#0B0F17] py-16 text-white sm:py-20">
+      {/* SECTION 4: 6-CARD ASYMMETRIC "WHY KUMAR AUTO CARE" BENTO GRID */}
+      <section className="border-y border-slate-200/80 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-amber-400">
-                About {BUSINESS.name}
-              </span>
-              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                Serving New Jersey with integrity since day one.
-              </h2>
-              <div className="mt-5 space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-                {BUSINESS.aboutParagraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
+          <div className="mb-10 max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
+              Why Drivers Trust {BUSINESS.name}
+            </span>
+            <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+              Built on 20+ years of New Jersey automotive excellence
+            </h2>
+          </div>
 
-              <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {[
-                  "Free Auto Body Estimates",
-                  "Direct Insurance Claims Help",
-                  "Mobile Glass Service",
-                  "Under-30-Min Chip Repair",
-                ].map((perk) => (
-                  <span
-                    key={perk}
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-slate-200 sm:text-sm"
-                  >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-400" />
-                    {perk}
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-6">
+            {/* Bento Card 1: Dark Navy Anchor (3 cols) */}
+            <div className="bg-grid-navy flex flex-col justify-between rounded-3xl bg-[#0B1220] p-7 text-white md:col-span-3">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-300">
+                  <Award className="h-3.5 w-3.5" />
+                  <span>20+ Years in New Jersey</span>
+                </span>
+                <h3 className="mt-4 font-display text-2xl font-extrabold leading-snug">
+                  One trusted destination for every vehicle make &amp; model.
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  {BUSINESS.aboutParagraphs[0]}
+                </p>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
+                {["Domestic", "Foreign", "Luxury", "Commercial", "SUVs & Trucks"].map(
+                  (type) => (
+                    <span
+                      key={type}
+                      className="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-semibold text-slate-200"
+                    >
+                      {type}
+                    </span>
+                  )
+                )}
+              </div>
+            </div>
+
+            {/* Bento Card 2: NJ DMV (3 cols) */}
+            <div className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-[#F8FAFC] p-7 md:col-span-3">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-700 text-white">
+                    <FileCheck2 className="h-5 w-5" />
                   </span>
-                ))}
+                  <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100">
+                    Zero DMV Lines
+                  </span>
+                </div>
+                <h3 className="mt-5 font-display text-2xl font-extrabold text-slate-950">
+                  Fast, Accurate NJ DMV Paperwork
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                  Skip confusing forms and long agency waits. We process title
+                  transfers, new &amp; used registrations, out-of-state NJ
+                  transfers, duplicate titles, and license plates accurately.
+                </p>
               </div>
-
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-6 border-t border-slate-200 pt-4">
                 <Link
-                  href="/about"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 text-sm font-bold text-white transition-colors hover:bg-white/20"
+                  href="/services/dmv-services"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 hover:underline"
                 >
-                  <span>Learn More About Us</span>
+                  <span>Explore 10 NJ DMV Services</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-              {BUSINESS.coreValues.map((value) => (
-                <div
-                  key={value.title}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition-colors hover:border-amber-400/30 hover:bg-white/[0.07]"
-                >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-400/15 ring-1 ring-amber-400/25">
-                    <ValueIcon name={value.icon} />
-                  </span>
-                  <h3 className="mt-4 font-display text-lg font-extrabold text-white">
-                    {value.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                    {value.description}
-                  </p>
-                </div>
-              ))}
+            {/* Bento Card 3: Collision & Insurance (2 cols) */}
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs md:col-span-2">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-700">
+                <SprayCan className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 font-display text-lg font-extrabold text-slate-950">
+                Showroom Paint &amp; Insurance Claims
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Computer-matched refinishing, collision restoration, dent
+                removal, free estimates, and direct coordination with your
+                insurance carrier.
+              </p>
+            </div>
+
+            {/* Bento Card 4: Auto Glass & ADAS (2 cols) */}
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs md:col-span-2">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-700">
+                <ShieldCheck className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 font-display text-lg font-extrabold text-slate-950">
+                Mobile Glass &amp; ADAS Calibration
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Under-30-minute windshield chip repairs, OEM glass replacements,
+                ADAS safety camera recalibration, and mobile service at your
+                home or office.
+              </p>
+            </div>
+
+            {/* Bento Card 5: Smart Keys & Sales/Finance (2 cols) */}
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs md:col-span-2">
+              <div className="flex items-center gap-2">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-700">
+                  <KeyRound className="h-5 w-5" />
+                </span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-700">
+                  <Car className="h-5 w-5" />
+                </span>
+              </div>
+              <h3 className="mt-4 font-display text-lg font-extrabold text-slate-950">
+                Smart Keys &amp; Flexible Auto Finance
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Laser key cutting, push-to-start fobs &amp; lockout help — plus
+                inspected vehicles, trade-ins, history reports, and all-credit
+                financing.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ SECTION */}
-      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div className="mb-10 text-center">
-          <span className="text-xs font-bold uppercase tracking-[0.18em] text-red-600">
-            Frequently Asked Questions
-          </span>
-          <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-            Everything you need to know before booking
-          </h2>
+      {/* SECTION 5: NEW JERSEY 21-COUNTY SERVICE COVERAGE CARDS (LOCAL SEO) */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
+              Statewide Coverage
+            </span>
+            <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+              Serving drivers across all 21 New Jersey counties
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+              Whether you&apos;re in Central, Northern, or Southern New Jersey,
+              our team provides dependable DMV paperwork, auto care, glass, key,
+              and vehicle services.
+            </p>
+          </div>
+          <Link
+            href="/service-areas"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-blue-700 hover:underline"
+          >
+            <span>View Full NJ Service Areas</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
-        <FaqAccordion items={FAQS} />
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {NJ_REGIONS.map((region) => (
+            <div
+              key={region.region}
+              className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+                    <MapPin className="h-3.5 w-3.5" />
+                    <span>{region.counties.length} Counties</span>
+                  </span>
+                </div>
+                <h3 className="mt-4 font-display text-xl font-extrabold text-slate-950">
+                  {region.region}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  {region.tagline}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {region.majorAreas.slice(0, 8).map((city) => (
+                    <span
+                      key={city}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700"
+                    >
+                      {city}, NJ
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-5 border-t border-slate-100 pt-3.5">
+                <Link
+                  href="/service-areas"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:underline"
+                >
+                  <span>See all {region.region} counties</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
 
-      {/* FINAL HIGH-CONTRAST CTA BAND */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-red-700 via-red-600 to-[#0B0F17] p-8 text-white shadow-2xl shadow-red-900/20 sm:p-12 lg:p-14">
+      {/* SECTION 6: FAQ SECTION */}
+      <section className="border-t border-slate-200/80 bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 flex flex-col items-center text-center">
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
+              Frequently Asked Questions
+            </span>
+            <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+              Clear answers before you book
+            </h2>
+            <p className="mt-2 max-w-xl text-sm text-slate-600">
+              Have additional questions? Visit our{" "}
+              <Link href="/faq" className="font-bold text-blue-700 hover:underline">
+                complete 18-question FAQ hub
+              </Link>{" "}
+              or message us directly.
+            </p>
+          </div>
+          <FaqAccordion items={FAQS} />
+        </div>
+      </section>
+
+      {/* SECTION 7: EXECUTIVE NAVY FINAL CTA CARD */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="bg-grid-navy relative overflow-hidden rounded-3xl border border-slate-800 bg-[#0B1220] p-8 text-white shadow-2xl shadow-slate-950/20 sm:p-12 lg:p-14">
           <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">
-                Ready to Get Started?
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-blue-400">
+                Ready to Schedule Your Service?
               </span>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Call, WhatsApp, or email Kumar Auto Care USA today.
+                Connect with {BUSINESS.name} today.
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-red-50/90 sm:text-base">
-                Fast, honest automotive help across New Jersey — all makes and
-                models welcome.
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                Honest recommendations, experienced technicians, and fast
+                WhatsApp booking across New Jersey.
               </p>
             </div>
 
@@ -358,7 +535,7 @@ export default function HomePage() {
                 href={buildGeneralWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[52px] shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-2xl bg-green-600 px-6 text-sm font-extrabold text-white shadow-lg transition-all hover:bg-green-700"
+                className="inline-flex min-h-[52px] shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-2xl bg-blue-600 px-6 text-sm font-extrabold text-white shadow-lg transition-all hover:bg-blue-500"
               >
                 <WhatsAppIcon className="h-5 w-5 shrink-0" />
                 <span>WhatsApp {BUSINESS.phoneDisplay}</span>
@@ -367,23 +544,23 @@ export default function HomePage() {
                 href={`tel:${BUSINESS.phoneTel}`}
                 className="inline-flex min-h-[52px] shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-2xl bg-white px-6 text-sm font-extrabold text-slate-950 shadow-lg transition-all hover:bg-slate-100"
               >
-                <Phone className="h-4.5 w-4.5 shrink-0 text-red-600" />
+                <Phone className="h-4.5 w-4.5 shrink-0 text-blue-700" />
                 <span>Call {BUSINESS.phoneDisplay}</span>
               </a>
             </div>
           </div>
 
-          <div className="relative z-10 mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-5 text-xs font-medium text-red-50/90 sm:text-sm">
+          <div className="relative z-10 mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs font-medium text-slate-300 sm:text-sm">
             <a
               href={`mailto:${BUSINESS.email}`}
               className="inline-flex items-center gap-1.5 hover:text-white"
             >
-              <Mail className="h-4 w-4 text-amber-300" />
-              {BUSINESS.email}
+              <Mail className="h-4 w-4 text-blue-400" />
+              <span>{BUSINESS.email}</span>
             </a>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-amber-300" />
-              {BUSINESS.hoursCompact}
+              <Clock className="h-4 w-4 text-blue-400" />
+              <span>{BUSINESS.hoursCompact}</span>
             </span>
           </div>
         </div>

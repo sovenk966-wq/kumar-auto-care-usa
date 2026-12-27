@@ -15,6 +15,20 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface FaqGroup {
+  id: string;
+  category: string;
+  subtitle: string;
+  items: FaqItem[];
+}
+
+export interface NjRegionCoverage {
+  region: string;
+  tagline: string;
+  counties: string[];
+  majorAreas: string[];
+}
+
 export const BUSINESS = {
   name: "Kumar Auto Care USA",
   shortName: "Kumar Auto Care",
@@ -73,41 +87,237 @@ export const BUSINESS = {
   ] as CoreValue[],
   highlights: [
     { value: "20+", label: "Years Experience in NJ" },
-    { value: "5", label: "Auto Service Divisions" },
+    { value: "5", label: "Specialist Divisions" },
     { value: "46+", label: "Individual Services" },
-    { value: "All", label: "Makes & Models Welcome" },
+    { value: "21", label: "NJ Counties Served" },
   ],
 } as const;
 
+export const NJ_REGIONS: NjRegionCoverage[] = [
+  {
+    region: "Central New Jersey",
+    tagline:
+      "Fast DMV paperwork, collision restoration, auto glass, smart keys, and pre-owned vehicles across Central NJ.",
+    counties: [
+      "Middlesex County",
+      "Monmouth County",
+      "Mercer County",
+      "Somerset County",
+      "Hunterdon County",
+      "Union County",
+      "Ocean County",
+    ],
+    majorAreas: [
+      "Edison",
+      "Woodbridge",
+      "New Brunswick",
+      "Piscataway",
+      "Old Bridge",
+      "East Brunswick",
+      "Princeton",
+      "Trenton",
+      "Freehold",
+      "Elizabeth",
+      "Bridgewater",
+      "Toms River",
+    ],
+  },
+  {
+    region: "Northern New Jersey",
+    tagline:
+      "Complete automotive care, out-of-state NJ registration transfers, key programming, and mobile glass support across North NJ.",
+    counties: [
+      "Bergen County",
+      "Essex County",
+      "Hudson County",
+      "Passaic County",
+      "Morris County",
+      "Sussex County",
+      "Warren County",
+    ],
+    majorAreas: [
+      "Newark",
+      "Jersey City",
+      "Paterson",
+      "Clifton",
+      "Hackensack",
+      "Fort Lee",
+      "Hoboken",
+      "Bayonne",
+      "Morristown",
+      "Parsippany",
+      "Wayne",
+      "East Orange",
+    ],
+  },
+  {
+    region: "Southern New Jersey",
+    tagline:
+      "Reliable vehicle sales & financing, title transfers, auto body & paint, and OEM glass solutions for South Jersey drivers.",
+    counties: [
+      "Burlington County",
+      "Camden County",
+      "Gloucester County",
+      "Atlantic County",
+      "Cumberland County",
+      "Salem County",
+      "Cape May County",
+    ],
+    majorAreas: [
+      "Cherry Hill",
+      "Camden",
+      "Mount Laurel",
+      "Burlington",
+      "Deptford",
+      "Washington Township",
+      "Vineland",
+      "Atlantic City",
+      "Egg Harbor Township",
+      "Marlton",
+    ],
+  },
+];
+
 export const FAQS: FaqItem[] = [
   {
-    question: "How does booking a service via WhatsApp work?",
+    question: "How does booking a service online via WhatsApp work?",
     answer:
-      "Simply choose any service category (such as DMV Services, Auto Body & Paint, Auto Glass, Car Key Making, or Buy · Sell · Trade · Finance), select the exact service(s) you need, enter your name, phone number, and optional vehicle details, and tap 'Continue to WhatsApp'. Your request opens pre-filled in WhatsApp straight to 848-283-1221 so our team can confirm quickly.",
+      "Select any of our 5 service categories (DMV Services, Buy · Sell · Trade · Finance, Auto Body & Paint, Auto Glass, or Car Key Making), check one or more specific services you need, fill in your name, phone number, and optional vehicle info, and click 'Continue to WhatsApp'. Your request opens formatted and ready to send directly to 848-283-1221.",
   },
   {
-    question: "Can I book more than one service at the same time?",
+    question: "Can I combine multiple services in one booking request?",
     answer:
-      "Yes! Inside each category page, you can select one or multiple services — for example, Car Title Transfer plus New License Plates, or Bumper Repair plus Paint Matching — and send everything together in a single WhatsApp message.",
+      "Yes. On every category page (and on our /book page), you can select multiple services — such as Car Title Transfer + New License Plates, or Bumper Repair + Paint Matching — and send everything together in a single structured request.",
   },
   {
-    question: "What areas do you serve and what are your hours?",
+    question: "What areas of New Jersey do you serve and what are your hours?",
     answer:
-      "Kumar Auto Care USA proudly serves drivers across New Jersey, USA. Our regular hours are Monday–Friday 8:00 AM – 6:00 PM and Saturday 9:00 AM – 4:00 PM (closed Sunday). Please call or message us on WhatsApp at 848-283-1221 for service information and appointments.",
+      "Kumar Auto Care USA serves drivers across all 21 counties in New Jersey, USA. Our operating hours are Monday–Friday 8:00 AM – 6:00 PM and Saturday 9:00 AM – 4:00 PM (closed Sunday). Call or WhatsApp 848-283-1221 anytime to schedule an appointment.",
   },
   {
-    question: "Do you handle insurance claims for Auto Body and Auto Glass?",
+    question: "Do you work directly with insurance companies for Auto Body and Glass?",
     answer:
-      "Yes. We work directly with major insurance providers to streamline claims for both collision/auto body repairs and windshield/auto glass services. Many windshield repairs and replacements may even be covered with zero out-of-pocket cost depending on your policy.",
+      "Yes. We coordinate directly with major insurance carriers for both collision/auto body repairs and windshield/auto glass claims. Many windshield repairs and replacements qualify for zero out-of-pocket cost depending on your coverage.",
   },
   {
-    question: "How long does a typical windshield repair take?",
+    question: "How fast is windshield chip repair, and do you offer mobile service?",
     answer:
-      "Small windshield chips and cracks can usually be repaired in under 30 minutes to help stop them from spreading and restore structural integrity. We also provide full OEM/OEM-equivalent replacements, ADAS calibration, and mobile glass service.",
+      "Most small windshield chip and crack repairs take under 30 minutes. If you cannot visit us, we also provide Mobile Glass Service at your home or workplace across New Jersey, plus ADAS camera recalibration for modern vehicles.",
   },
   {
-    question: "Which vehicles and models do you work with?",
+    question: "Which vehicle makes and models do you accept?",
     answer:
-      "We welcome all makes and models — domestic, foreign, luxury, and commercial vehicles — including cars, trucks, vans, and SUVs.",
+      "All makes and models are welcome — domestic, foreign, luxury, and commercial vehicles — including sedans, coupes, SUVs, pickup trucks, and vans.",
+  },
+];
+
+export const CATEGORIZED_FAQS: FaqGroup[] = [
+  {
+    id: "general",
+    category: "Booking, Hours & General",
+    subtitle: "How appointments, estimates, and WhatsApp requests work.",
+    items: [
+      FAQS[0],
+      FAQS[1],
+      FAQS[2],
+      FAQS[5],
+    ],
+  },
+  {
+    id: "dmv",
+    category: "New Jersey DMV Services",
+    subtitle: "Registrations, title transfers, license plates, and out-of-state transfers.",
+    items: [
+      {
+        question: "Can you transfer my out-of-state car registration to New Jersey?",
+        answer:
+          "Yes. Moving to New Jersey comes with strict MVC paperwork requirements. We process out-of-state vehicle title and registration transfers quickly and accurately so you avoid long lines and rejected forms.",
+      },
+      {
+        question: "What if I lost or damaged my vehicle title?",
+        answer:
+          "We provide Lost Title & Duplicate Title Assistance, helping you prepare and process duplicate title applications properly so your ownership documentation stays intact.",
+      },
+      {
+        question: "Do you handle license plates and old plate returns?",
+        answer:
+          "Yes. We assist with obtaining standard, personalized, and specialty license plates, replacing damaged plates, and properly surrendering/returning old NJ license plates.",
+      },
+    ],
+  },
+  {
+    id: "sales-finance",
+    category: "Buy · Sell · Trade · Finance",
+    subtitle: "Pre-owned vehicles, trade-ins, auto loans, and refinancing.",
+    items: [
+      {
+        question: "Do your pre-owned vehicles include a vehicle history report?",
+        answer:
+          "Yes. Every vehicle comes with a full vehicle history report and thorough inspection so you have complete transparency before making a purchase. Extended warranties are also available.",
+      },
+      {
+        question: "Can I get financing if I have challenging credit, or refinance my current loan?",
+        answer:
+          "We offer flexible financing solutions across credit situations by working with multiple lenders, as well as car refinancing assistance to help lower your interest rate or monthly payment.",
+      },
+      {
+        question: "Can I sell my car outright without buying another vehicle?",
+        answer:
+          "Absolutely. Whether you want a competitive trade-in credit toward your next vehicle or a straightforward fair-market offer to sell your current car with zero haggling, we handle both.",
+      },
+    ],
+  },
+  {
+    id: "body-paint",
+    category: "Auto Body & Paint",
+    subtitle: "Collision repair, paint matching, dent removal, and insurance claims.",
+    items: [
+      {
+        question: "How do you match my vehicle's factory paint color?",
+        answer:
+          "We use computer-aided color-matching technology and premium automotive finishes so repaired bumpers, fenders, doors, hoods, or full repaints blend seamlessly with your factory paint.",
+      },
+      {
+        question: "Do you offer free estimates and Paintless Dent Repair (PDR)?",
+        answer:
+          "Yes! We provide free collision and auto body estimates, and offer Paintless Dent Repair (PDR) for minor dings and dents where the original factory paint has not cracked.",
+      },
+      FAQS[3],
+    ],
+  },
+  {
+    id: "glass",
+    category: "Auto Glass & ADAS Calibration",
+    subtitle: "Windshield repair, OEM replacements, ADAS cameras, and mobile service.",
+    items: [
+      FAQS[4],
+      {
+        question: "Why is ADAS calibration needed after a windshield replacement?",
+        answer:
+          "Modern vehicles mount lane-keeping, forward-collision, and adaptive cruise cameras directly behind the windshield. After glass replacement, we recalibrate your ADAS system so safety sensors remain accurate.",
+      },
+      {
+        question: "Do you replace side windows and rear windshields too?",
+        answer:
+          "Yes. Beyond front windshields, we replace door glass, quarter glass, and heated rear windshields for cars, trucks, vans, and SUVs.",
+      },
+    ],
+  },
+  {
+    id: "keys",
+    category: "Car Key Making & Lockouts",
+    subtitle: "Laser key cutting, smart fobs, transponders, and emergency lockouts.",
+    items: [
+      {
+        question: "Can you program modern push-to-start smart key fobs and transponder keys?",
+        answer:
+          "Yes. We cut standard, laser-cut, and high-security keys and program transponder chips and push-to-start remote fobs to sync directly with your vehicle's immobilizer.",
+      },
+      {
+        question: "What if I locked my keys inside my car or snapped a key in the lock?",
+        answer:
+          "We offer fast lockout assistance to safely get you back inside your vehicle, plus broken key extraction from ignitions or door cylinders without damaging your locks.",
+      },
+    ],
   },
 ];

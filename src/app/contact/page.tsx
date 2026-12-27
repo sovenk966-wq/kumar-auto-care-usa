@@ -8,8 +8,8 @@ import { ContactWhatsAppForm } from "@/components/ContactWhatsAppForm";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Call, WhatsApp or Email",
-  description: `Reach ${BUSINESS.name} in ${BUSINESS.serviceArea}. Call or WhatsApp ${BUSINESS.phoneDisplay}, or email ${BUSINESS.email}. Hours: ${BUSINESS.hoursCompact}.`,
+  title: "Contact Us — Call, WhatsApp or Email in New Jersey",
+  description: `Reach ${BUSINESS.name} across ${BUSINESS.serviceArea}. Call or WhatsApp ${BUSINESS.phoneDisplay}, or email ${BUSINESS.email}. Hours: ${BUSINESS.hoursCompact}.`,
   alternates: {
     canonical: "/contact",
   },
@@ -18,48 +18,51 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="pb-24 md:pb-16">
-      <section className="bg-[#0B0F17] py-12 text-white sm:py-16">
+      <section className="bg-grid-slate border-b border-slate-200 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Breadcrumb"
-            className="mb-4 flex items-center gap-1.5 text-xs font-medium text-slate-400"
+            className="mb-4 flex items-center gap-1.5 text-xs font-semibold text-slate-500"
           >
-            <Link href="/" className="hover:text-white">
+            <Link href="/" className="hover:text-slate-900">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5" />
-            <span className="text-amber-400">Contact</span>
+            <span className="text-blue-700">Contact</span>
           </nav>
 
-          <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
-            Contact Us
+          <span className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
+            Direct Support &amp; Scheduling
+          </span>
+          <h1 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+            Contact {BUSINESS.name}
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            We&apos;re here to help — reach out anytime by phone, WhatsApp, or
-            email for service information and appointments.
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            Reach out anytime by phone, WhatsApp, or email for service
+            estimates, DMV documentation questions, and appointments.
           </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8 lg:pt-12">
-        {/* Direct Contact Action Cards */}
+        {/* 3 Structured Contact Cards */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <a
             href={`tel:${BUSINESS.phoneTel}`}
-            className="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md"
+            className="group flex items-start gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 transition-colors group-hover:bg-red-600 group-hover:text-white">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white">
               <Phone className="h-5 w-5" />
             </span>
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Call Us Directly
+                Call Directly
               </span>
               <span className="mt-0.5 block font-display text-xl font-extrabold text-slate-950">
                 {BUSINESS.phoneDisplay}
               </span>
-              <span className="mt-1 block text-xs text-red-600 font-semibold">
-                Tap to call →
+              <span className="mt-1 block text-xs font-bold text-blue-700">
+                Tap to dial →
               </span>
             </div>
           </a>
@@ -68,19 +71,19 @@ export default function ContactPage() {
             href={buildGeneralWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-start gap-4 rounded-2xl border border-green-200 bg-green-50/70 p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-green-400 hover:shadow-md"
+            className="group flex items-start gap-4 rounded-3xl border border-blue-200 bg-blue-50/50 p-6 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-blue-400 hover:bg-white hover:shadow-md"
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-600 text-white">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-700 text-white">
               <WhatsAppIcon className="h-6 w-6" />
             </span>
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-green-700">
-                WhatsApp Chat
+              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700">
+                WhatsApp Messaging
               </span>
-              <span className="mt-0.5 block font-display text-xl font-extrabold text-green-950">
+              <span className="mt-0.5 block font-display text-xl font-extrabold text-slate-950">
                 {BUSINESS.phoneDisplay}
               </span>
-              <span className="mt-1 block text-xs font-semibold text-green-700">
+              <span className="mt-1 block text-xs font-bold text-blue-700">
                 Fastest response →
               </span>
             </div>
@@ -88,62 +91,64 @@ export default function ContactPage() {
 
           <a
             href={`mailto:${BUSINESS.email}`}
-            className="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md"
+            className="group flex items-start gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 transition-colors group-hover:bg-amber-500 group-hover:text-white">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white">
               <Mail className="h-5 w-5" />
             </span>
             <div className="min-w-0">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Email Address
+                Email Support
               </span>
               <span className="mt-0.5 block break-all font-display text-base font-extrabold text-slate-950 sm:text-lg">
                 {BUSINESS.email}
               </span>
-              <span className="mt-1 block text-xs font-semibold text-amber-700">
-                Tap to email →
+              <span className="mt-1 block text-xs font-bold text-blue-700">
+                Send an email →
               </span>
             </div>
           </a>
         </div>
 
-        {/* Form + Info Split */}
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
+        {/* Form + Hours Split */}
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8 lg:col-span-7">
             <h2 className="font-display text-2xl font-extrabold text-slate-950">
-              Get in Touch
+              Send a Direct Inquiry
             </h2>
-            <p className="mt-1.5 mb-6 text-sm text-slate-600">
-              Fill out the form below to send your message straight to our
+            <p className="mb-6 mt-1.5 text-sm text-slate-600">
+              Complete the form below to route your message directly via
               WhatsApp or email.
             </p>
             <ContactWhatsAppForm />
           </div>
 
           <div className="space-y-5 lg:col-span-5">
-            <div className="rounded-3xl bg-[#0B0F17] p-6 text-white sm:p-8">
+            <div className="rounded-3xl bg-[#0B1220] p-6 text-white sm:p-8">
               <h3 className="font-display text-xl font-extrabold">
-                Location &amp; Business Hours
+                Service Area &amp; Business Hours
               </h3>
               <ul className="mt-5 space-y-5 text-sm">
                 <li className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-blue-400" />
                   <div>
                     <span className="block text-xs font-bold uppercase tracking-wider text-slate-400">
-                      Service Area
+                      Coverage Area
                     </span>
                     <span className="mt-0.5 block text-base font-semibold text-white">
-                      {BUSINESS.serviceArea}
+                      {BUSINESS.serviceArea} (All 21 Counties)
                     </span>
-                    <span className="mt-1 block text-xs text-slate-400">
-                      Please call or WhatsApp for service details and
-                      appointments.
-                    </span>
+                    <Link
+                      href="/service-areas"
+                      className="mt-1 inline-block text-xs font-bold text-blue-400 hover:underline"
+                    >
+                      View all counties &amp; cities served →
+                    </Link>
                   </div>
                 </li>
 
                 <li className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-blue-400" />
                   <div className="w-full">
                     <span className="block text-xs font-bold uppercase tracking-wider text-slate-400">
                       Hours of Operation
@@ -157,7 +162,9 @@ export default function ContactPage() {
                           <span className="text-slate-300">{entry.days}</span>
                           <span
                             className={`font-bold ${
-                              entry.isClosed ? "text-red-400" : "text-white"
+                              entry.isClosed
+                                ? "text-slate-400"
+                                : "text-white"
                             }`}
                           >
                             {entry.hours}
@@ -170,19 +177,19 @@ export default function ContactPage() {
               </ul>
             </div>
 
-            <div className="rounded-3xl border border-slate-200 bg-white p-6">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs">
               <h3 className="font-display text-lg font-extrabold text-slate-950">
-                Want to book a specific service?
+                Ready to select exact services?
               </h3>
               <p className="mt-1.5 text-sm text-slate-600">
-                Browse our service categories to select exact sub-services and
-                send them formatted directly to WhatsApp.
+                Use our step-by-step online booking wizard to select multiple
+                services and send them formatted to WhatsApp.
               </p>
               <Link
-                href="/services"
-                className="mt-4 inline-flex min-h-[46px] w-full items-center justify-center rounded-xl bg-red-600 px-4 text-sm font-bold text-white transition-colors hover:bg-red-700"
+                href="/book"
+                className="mt-4 inline-flex min-h-[46px] w-full items-center justify-center rounded-xl bg-blue-700 px-4 text-sm font-bold text-white transition-colors hover:bg-blue-800"
               >
-                Choose Service Category →
+                Open Online Booking Wizard →
               </Link>
             </div>
           </div>

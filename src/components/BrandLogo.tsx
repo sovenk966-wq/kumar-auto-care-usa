@@ -8,50 +8,55 @@ interface BrandLogoProps {
 export function BrandLogo({ variant = "dark", compact = false }: BrandLogoProps) {
   const isLight = variant === "light";
   const textColor = isLight ? "text-white" : "text-slate-950";
-  const subColor = isLight ? "text-slate-300" : "text-slate-600";
+  const accentColor = isLight ? "text-blue-400" : "text-blue-700";
+  const subColor = isLight ? "text-slate-400" : "text-slate-500";
 
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
+    <span className="inline-flex items-center gap-3 select-none">
       <span
         className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
           isLight
-            ? "border-white/15 bg-gradient-to-br from-slate-800 to-slate-950 shadow-lg shadow-black/30"
-            : "border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800 shadow-sm"
+            ? "border-blue-500/30 bg-blue-600/20 shadow-inner"
+            : "border-slate-900 bg-[#0B1220] shadow-sm"
         }`}
       >
         <svg
-          width="26"
-          height="26"
+          width="24"
+          height="24"
           viewBox="0 0 32 32"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
-          {/* Precision half-gear arch */}
           <path
-            d="M6.5 17.5A9.5 9.5 0 0 1 25.5 17.5"
-            stroke="#F59E0B"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeDasharray="3 3"
-          />
-          {/* Sleek car roofline silhouette */}
-          <path
-            d="M4.5 21.5L7.8 14.8C8.3 13.7 9.4 13 10.6 13H21.4C22.6 13 23.7 13.7 24.2 14.8L27.5 21.5"
+            d="M5 20.5L8.2 13.8C8.8 12.6 10 11.8 11.3 11.8H20.7C22 11.8 23.2 12.6 23.8 13.8L27 20.5"
             stroke="#FFFFFF"
-            strokeWidth="2.2"
+            strokeWidth="2.3"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          {/* Accent crimson speed curve */}
           <path
-            d="M3.5 22.5H28.5"
-            stroke="#DC2626"
+            d="M3.5 22H28.5"
+            stroke="#3B82F6"
             strokeWidth="2.6"
             strokeLinecap="round"
           />
-          <circle cx="9.5" cy="22.5" r="2.2" fill="#0B0F17" stroke="#FFFFFF" strokeWidth="1.5" />
-          <circle cx="22.5" cy="22.5" r="2.2" fill="#0B0F17" stroke="#FFFFFF" strokeWidth="1.5" />
+          <circle
+            cx="9.5"
+            cy="22"
+            r="2.3"
+            fill="#0B1220"
+            stroke="#FFFFFF"
+            strokeWidth="1.6"
+          />
+          <circle
+            cx="22.5"
+            cy="22"
+            r="2.3"
+            fill="#0B1220"
+            stroke="#FFFFFF"
+            strokeWidth="1.6"
+          />
         </svg>
       </span>
       <span className="flex flex-col leading-none">
@@ -60,10 +65,10 @@ export function BrandLogo({ variant = "dark", compact = false }: BrandLogoProps)
             compact ? "text-[15px]" : "text-base sm:text-[17px]"
           } ${textColor}`}
         >
-          KUMAR <span className="text-red-500">AUTO CARE</span>
+          KUMAR <span className={accentColor}>AUTO CARE</span>
         </span>
         <span
-          className={`mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${subColor}`}
+          className={`mt-1 text-[10px] font-bold uppercase tracking-[0.2em] ${subColor}`}
         >
           USA · New Jersey
         </span>

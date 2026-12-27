@@ -127,14 +127,18 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
     }
 
     if (!customerName.trim()) {
-      setFormError("Please enter your full name so our team knows who to ask for.");
+      setFormError(
+        "Please enter your full name so our team knows who to ask for."
+      );
       nameInputRef.current?.focus();
       return;
     }
 
     const phoneDigits = customerPhone.replace(/\D/g, "");
     if (phoneDigits.length < 7) {
-      setFormError("Please enter a valid phone number where we can reach you.");
+      setFormError(
+        "Please enter a valid phone number where we can reach you."
+      );
       return;
     }
 
@@ -155,7 +159,6 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
     setSubmittedMessage(formattedMessage);
     setCopied(false);
 
-    // Open WhatsApp directly inside the synchronous user gesture handler
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
@@ -170,20 +173,24 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
     }
   };
 
-  const currentStep = submittedUrl
-    ? 3
-    : selectedServices.length > 0
-      ? 2
-      : 1;
+  const currentStep = submittedUrl ? 3 : selectedServices.length > 0 ? 2 : 1;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-28 pt-8 sm:px-6 lg:px-8 lg:pb-20 lg:pt-10">
-      {/* Category Quick-Switcher */}
-      <div className="mb-8">
-        <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">
-          Switch Service Category
-        </p>
-        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+    <div className="mx-auto max-w-7xl px-4 pb-28 pt-8 sm:px-6 lg:px-8 lg:pb-16 lg:pt-10">
+      {/* Category Switcher Card */}
+      <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+        <div className="mb-2.5 flex items-center justify-between">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">
+            Switch Automotive Division
+          </p>
+          <Link
+            href="/book"
+            className="text-xs font-bold text-blue-700 hover:underline"
+          >
+            All-In-One Wizard →
+          </Link>
+        </div>
+        <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5">
           {SERVICE_CATEGORIES.map((cat) => {
             const isActive = cat.slug === category.slug;
             return (
@@ -192,8 +199,8 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                 href={`/services/${cat.slug}`}
                 className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-all sm:text-sm ${
                   isActive
-                    ? "border-slate-950 bg-slate-950 text-white shadow-md shadow-slate-900/15"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                    ? "border-blue-700 bg-blue-700 text-white shadow-xs"
+                    : "border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-200 hover:bg-white hover:text-blue-700"
                 }`}
               >
                 <CategoryIcon name={cat.iconName} className="h-4 w-4" />
@@ -202,7 +209,7 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                   className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
                     isActive
                       ? "bg-white/20 text-white"
-                      : "bg-slate-100 text-slate-500"
+                      : "bg-slate-200/80 text-slate-600"
                   }`}
                 >
                   {cat.services.length}
@@ -213,8 +220,8 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
         </div>
       </div>
 
-      {/* 3-Step Visual Progress Header */}
-      <div className="mb-8 grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:gap-4 sm:p-4">
+      {/* 3-Step Visual Progress Header Card */}
+      <div className="mb-8 grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs sm:gap-4 sm:p-4">
         {[
           { step: 1, label: "Select Services", shortLabel: "Services" },
           { step: 2, label: "Your Details", shortLabel: "Details" },
@@ -223,13 +230,18 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
           const isComplete = currentStep > step;
           const isActive = currentStep === step;
           return (
-            <div key={step} className="flex items-center gap-2 sm:gap-3">
+            <div
+              key={step}
+              className={`flex items-center gap-2 rounded-xl p-2 transition-colors sm:gap-3 ${
+                isActive ? "bg-blue-50/70" : ""
+              }`}
+            >
               <span
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold transition-colors sm:h-9 sm:w-9 sm:text-sm ${
                   isComplete
-                    ? "bg-green-600 text-white"
+                    ? "bg-[#0B1220] text-white"
                     : isActive
-                      ? "bg-red-600 text-white shadow-sm shadow-red-600/30"
+                      ? "bg-blue-700 text-white shadow-xs"
                       : "bg-slate-100 text-slate-500"
                 }`}
               >
@@ -237,11 +249,15 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
               </span>
               <span className="min-w-0">
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Step {step}
+                  Step 0{step}
                 </span>
                 <span
                   className={`block truncate text-xs font-bold sm:text-sm ${
-                    isActive || isComplete ? "text-slate-950" : "text-slate-500"
+                    isActive
+                      ? "text-blue-700"
+                      : isComplete
+                        ? "text-slate-950"
+                        : "text-slate-500"
                   }`}
                 >
                   <span className="hidden sm:inline">{label}</span>
@@ -255,17 +271,16 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
 
       {/* Main Split Booking Layout */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        {/* LEFT COLUMN: Selectable Sub-Services */}
+        {/* LEFT COLUMN: Selectable Sub-Service Cards */}
         <div ref={servicesSectionRef} className="scroll-mt-24 lg:col-span-7">
-          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
             <div>
-              <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-950">
-                Choose Your Service(s)
+              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-700">
+                Step 01 · Choose Options
+              </span>
+              <h2 className="mt-0.5 font-display text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
+                Select Your {category.shortName} Service(s)
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
-                Tap one or more options below to include them in your WhatsApp
-                request.
-              </p>
             </div>
             <div className="flex items-center gap-2">
               {selectedIds.length > 0 && (
@@ -280,13 +295,12 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                   Clear ({selectedIds.length})
                 </button>
               )}
-              <span className="rounded-full bg-slate-900 px-3 py-1 text-xs font-bold text-white">
+              <span className="rounded-full bg-[#0B1220] px-3 py-1 text-xs font-bold text-white">
                 {selectedIds.length} selected
               </span>
             </div>
           </div>
 
-          {/* Search bar when category has > 6 items */}
           {category.services.length > 6 && (
             <div className="relative mb-4">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-slate-400" />
@@ -298,13 +312,12 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={`Filter ${category.shortName.toLowerCase()} services...`}
                 aria-label={`Filter ${category.name} services`}
-                className="min-h-[48px] w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20"
+                className="min-h-[48px] w-full rounded-2xl border border-slate-200 bg-white pl-10 pr-4 text-base text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
               />
             </div>
           )}
 
-          {/* Service Selection Grid */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             {filteredServices.map((service) => {
               const isSelected = selectedIds.includes(service.id);
               return (
@@ -315,37 +328,37 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                   aria-pressed={isSelected}
                   className={`group flex h-full w-full flex-col rounded-2xl border-2 p-4 text-left transition-all cursor-pointer sm:p-5 ${
                     isSelected
-                      ? "border-red-600 bg-red-50/70 shadow-md shadow-red-900/5"
-                      : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm"
+                      ? "border-blue-700 bg-blue-50/50 shadow-md shadow-blue-900/5"
+                      : "border-slate-200 bg-white hover:border-blue-300 hover:shadow-sm"
                   }`}
                 >
                   <div className="flex w-full items-start justify-between gap-3">
                     <span
-                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 transition-colors ${
+                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border-2 transition-colors ${
                         isSelected
-                          ? "border-red-600 bg-red-600 text-white"
-                          : "border-slate-300 bg-white group-hover:border-red-400"
+                          ? "border-blue-700 bg-blue-700 text-white"
+                          : "border-slate-300 bg-white group-hover:border-blue-500"
                       }`}
                     >
-                      {isSelected && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                      {isSelected && (
+                        <Check className="h-3.5 w-3.5 stroke-[3]" />
+                      )}
                     </span>
 
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className={`font-display text-[15px] font-bold leading-snug ${
-                            isSelected ? "text-red-950" : "text-slate-950"
-                          }`}
-                        >
-                          {service.name}
-                        </span>
-                      </div>
+                      <span
+                        className={`block font-display text-[15px] font-bold leading-snug ${
+                          isSelected ? "text-blue-950" : "text-slate-950"
+                        }`}
+                      >
+                        {service.name}
+                      </span>
                       {service.highlight && (
                         <span
-                          className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                          className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                             isSelected
-                              ? "bg-red-600 text-white"
-                              : "bg-amber-100 text-amber-800"
+                              ? "bg-blue-700 text-white"
+                              : "bg-slate-100 text-slate-700"
                           }`}
                         >
                           <Sparkles className="h-2.5 w-2.5" />
@@ -357,15 +370,15 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                       </p>
                     </div>
                   </div>
-                  <div className="mt-auto pt-3 flex items-center justify-end">
+                  <div className="mt-auto flex items-center justify-end border-t border-slate-100 pt-3">
                     <span
                       className={`text-[11px] font-bold uppercase tracking-wider ${
                         isSelected
-                          ? "text-red-600"
-                          : "text-slate-400 group-hover:text-slate-700"
+                          ? "text-blue-700"
+                          : "text-slate-400 group-hover:text-blue-700"
                       }`}
                     >
-                      {isSelected ? "✓ Selected" : "+ Select Service"}
+                      {isSelected ? "✓ Selected" : "+ Add to Request"}
                     </span>
                   </div>
                 </button>
@@ -381,7 +394,7 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="mt-2 text-sm font-bold text-red-600 hover:underline cursor-pointer"
+                className="mt-2 text-sm font-bold text-blue-700 hover:underline cursor-pointer"
               >
                 Reset search filter
               </button>
@@ -389,18 +402,18 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
           )}
         </div>
 
-        {/* RIGHT COLUMN: Details Form & WhatsApp Handoff */}
+        {/* RIGHT COLUMN: Sticky Executive Booking Summary & Form Card */}
         <div
           id="booking-details-form"
           ref={formSectionRef}
           className="scroll-mt-24 lg:sticky lg:top-24 lg:col-span-5"
         >
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5">
-            <div className="bg-[#0B0F17] px-5 py-4 text-white sm:px-6">
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_12px_36px_-8px_rgba(15,23,42,0.1)]">
+            <div className="bg-[#0B1220] px-5 py-5 text-white sm:px-6">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-amber-400">
-                  <WhatsAppIcon className="h-4 w-4 text-green-400" />
-                  Direct WhatsApp Booking
+                <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-blue-400">
+                  <WhatsAppIcon className="h-4 w-4 text-blue-400" />
+                  Step 02 · Direct Booking Summary
                 </span>
                 <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-slate-200">
                   {selectedServices.length} item
@@ -412,32 +425,36 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
               </h3>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4 p-5 sm:p-6" noValidate>
-              {/* Selected Services Summary */}
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-4 p-5 sm:p-6"
+              noValidate
+            >
+              {/* Selected Services Summary Card */}
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    Selected in {category.shortName}
-                  </span>
-                </div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Selected in {category.shortName}
+                </span>
                 {selectedServices.length === 0 ? (
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-                    No services selected yet. Tap one or more services on the
-                    left to add them here.
+                    No services selected yet. Tap one or more service cards to
+                    add them to your request.
                   </p>
                 ) : (
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {selectedServices.map((item) => (
                       <span
                         key={item.id}
-                        className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 ring-1 ring-slate-200"
+                        className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 ring-1 ring-blue-200"
                       >
-                        <span className="max-w-[200px] truncate">{item.name}</span>
+                        <span className="max-w-[200px] truncate">
+                          {item.name}
+                        </span>
                         <button
                           type="button"
                           onClick={() => toggleService(item.id)}
                           aria-label={`Remove ${item.name}`}
-                          className="ml-0.5 rounded p-0.5 text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                          className="ml-0.5 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
                         >
                           <X className="h-3 w-3" />
                         </button>
@@ -450,9 +467,9 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
               {formError && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm font-medium text-red-800"
+                  className="flex items-start gap-2.5 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-3 text-sm font-medium text-slate-900"
                 >
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
                   <span>{formError}</span>
                 </div>
               )}
@@ -462,11 +479,12 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                   htmlFor="booking-name"
                   className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700"
                 >
-                  Full Name <span className="text-red-600">*</span>
+                  Full Name <span className="text-blue-700">*</span>
                 </label>
                 <input
                   ref={nameInputRef}
                   id="booking-name"
+                  name="name"
                   type="text"
                   required
                   autoComplete="name"
@@ -476,7 +494,7 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                     setFormError(null);
                   }}
                   placeholder="Enter your full name"
-                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20"
+                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
                 />
               </div>
 
@@ -485,10 +503,11 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                   htmlFor="booking-phone"
                   className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700"
                 >
-                  Phone Number <span className="text-red-600">*</span>
+                  Phone Number <span className="text-blue-700">*</span>
                 </label>
                 <input
                   id="booking-phone"
+                  name="phone"
                   type="tel"
                   inputMode="tel"
                   required
@@ -499,7 +518,7 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                     setFormError(null);
                   }}
                   placeholder="(848) 000-0000"
-                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20"
+                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
                 />
               </div>
 
@@ -515,11 +534,12 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                 </label>
                 <input
                   id="booking-vehicle"
+                  name="vehicle"
                   type="text"
                   value={vehicleInfo}
                   onChange={(e) => setVehicleInfo(e.target.value)}
-                  placeholder="e.g. 2021 Honda Accord"
-                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20"
+                  placeholder="e.g. 2022 Honda Accord"
+                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
                 />
               </div>
 
@@ -537,7 +557,7 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                         onClick={() => setPreferredTiming(option)}
                         className={`min-h-[42px] rounded-xl border px-3 py-2 text-xs font-bold transition-all cursor-pointer ${
                           isActive
-                            ? "border-slate-950 bg-slate-950 text-white"
+                            ? "border-blue-700 bg-blue-700 text-white"
                             : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300"
                         }`}
                       >
@@ -560,17 +580,18 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                 </label>
                 <textarea
                   id="booking-notes"
+                  name="notes"
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Any details, insurance info, or questions..."
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20"
+                  placeholder="Any details, insurance carrier, or questions..."
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
                 />
               </div>
 
               <button
                 type="submit"
-                className="flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-2xl bg-green-600 px-5 text-base font-extrabold text-white shadow-lg shadow-green-700/25 transition-all hover:bg-green-700 active:scale-[0.99] cursor-pointer"
+                className="flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-2xl bg-blue-700 px-5 text-base font-extrabold text-white shadow-lg shadow-blue-900/20 transition-all hover:bg-blue-800 active:scale-[0.99] cursor-pointer"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 <span>{category.ctaButtonText}</span>
@@ -578,23 +599,24 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
               </button>
 
               <p className="text-center text-[11px] leading-relaxed text-slate-500">
-                Clicking continues directly to WhatsApp{" "}
-                <strong className="text-slate-700">{BUSINESS.phoneDisplay}</strong>{" "}
-                with your selected service(s) pre-filled. No payment required.
+                Continues directly to WhatsApp{" "}
+                <strong className="text-slate-700">
+                  {BUSINESS.phoneDisplay}
+                </strong>{" "}
+                with your selected service(s) pre-filled. No upfront payment.
               </p>
 
-              {/* Confirmation & Popup-Blocker Fallback */}
               {submittedUrl && (
-                <div className="rounded-2xl border border-green-200 bg-green-50 p-4 space-y-3">
+                <div className="space-y-3 rounded-2xl border border-blue-200 bg-blue-50/80 p-4">
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-600" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" />
                     <div>
-                      <p className="text-sm font-extrabold text-green-950">
+                      <p className="text-sm font-extrabold text-slate-950">
                         Your WhatsApp request is ready!
                       </p>
-                      <p className="mt-0.5 text-xs text-green-800">
-                        If WhatsApp didn&apos;t open automatically, tap the
-                        button below or copy the message.
+                      <p className="mt-0.5 text-xs text-slate-600">
+                        If WhatsApp didn&apos;t open automatically, tap below or
+                        copy the formatted message.
                       </p>
                     </div>
                   </div>
@@ -603,7 +625,7 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                       href={submittedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-green-700 px-4 text-xs font-bold text-white hover:bg-green-800"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#0B1220] px-4 text-xs font-bold text-white hover:bg-blue-700"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       <span>Open WhatsApp Manually</span>
@@ -611,7 +633,7 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                     <button
                       type="button"
                       onClick={handleCopyMessage}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-green-300 bg-white px-4 text-xs font-bold text-green-900 hover:bg-green-100 cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-white px-4 text-xs font-bold text-slate-900 hover:bg-blue-50 cursor-pointer"
                     >
                       <Copy className="h-3.5 w-3.5" />
                       <span>{copied ? "Copied!" : "Copy Message"}</span>
@@ -623,10 +645,10 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
               <div className="border-t border-slate-100 pt-3 text-center">
                 <a
                   href={`tel:${BUSINESS.phoneTel}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-red-600"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-blue-700"
                 >
-                  <Phone className="h-3.5 w-3.5" />
-                  <span>Prefer to talk? Call {BUSINESS.phoneDisplay}</span>
+                  <Phone className="h-3.5 w-3.5 text-blue-700" />
+                  <span>Prefer to call? Dial {BUSINESS.phoneDisplay}</span>
                 </a>
               </div>
             </form>
@@ -655,10 +677,8 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
           <button
             type="button"
             onClick={scrollToForm}
-            className={`inline-flex min-h-[46px] shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-bold text-white shadow-md transition-all active:scale-[0.98] cursor-pointer ${
-              selectedIds.length > 0
-                ? "bg-red-600 shadow-red-600/25"
-                : "bg-slate-900"
+            className={`inline-flex min-h-[46px] shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-bold text-white shadow-sm transition-all active:scale-[0.98] cursor-pointer ${
+              selectedIds.length > 0 ? "bg-blue-700" : "bg-[#0B1220]"
             }`}
           >
             <span>Continue</span>

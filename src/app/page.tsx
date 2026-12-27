@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 import { BUSINESS, FAQS, NJ_REGIONS } from "@/data/business";
 import { SERVICE_CATEGORIES, TOTAL_SUB_SERVICES } from "@/data/services";
+import { LOCAL_AREA_HUBS } from "@/data/areas";
+import { BLOG_POSTS } from "@/data/blog";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import { ServiceCategoryCard } from "@/components/ServiceCategoryCard";
 import { HeroQuickBookCard } from "@/components/HeroQuickBookCard";
@@ -489,9 +491,67 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-      </section>
+        {/* 6 Dedicated Local Hub Links */}
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {LOCAL_AREA_HUBS.map((hub) => (
+            <Link
+              key={hub.slug}
+              href={`/service-areas/${hub.slug}`}
+              className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-xs font-bold text-slate-900 shadow-2xs transition-all hover:border-blue-300 hover:text-blue-700 sm:text-sm"
+            >
+              <span>{hub.name}</span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-blue-700 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          ))}
+        </div>
 
-      {/* SECTION 6: FAQ SECTION */}
+        {/* Latest NJ Auto & DMV Guides Preview */}
+        <div className="mt-14">
+          <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
+                New Jersey Auto &amp; DMV Guides
+              </span>
+              <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
+                Helpful checklists for Garden State drivers
+              </h2>
+            </div>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 hover:underline"
+            >
+              <span>View All {BLOG_POSTS.length} Guides</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {BLOG_POSTS.slice(0, 3).map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="group flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
+              >
+                <div>
+                  <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700">
+                    {post.categoryName}
+                  </span>
+                  <h3 className="mt-3.5 font-display text-lg font-extrabold leading-snug text-slate-950 group-hover:text-blue-700">
+                    {post.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                    {post.excerpt}
+                  </p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-blue-700">
+                  <span>Read Guide</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="border-t border-slate-200/80 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col items-center text-center">

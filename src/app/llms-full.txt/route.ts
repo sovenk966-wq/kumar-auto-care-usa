@@ -1,0 +1,75 @@
+import { BUSINESS, CATEGORIZED_FAQS, NJ_REGIONS } from "@/data/business";
+import { SERVICE_CATEGORIES, TOTAL_SUB_SERVICES } from "@/data/services";
+import { LOCAL_AREA_HUBS } from "@/data/areas";
+import { BLOG_POSTS } from "@/data/blog";
+
+export async function GET() {
+  const sections: string[] = [
+    `# ${BUSINESS.name} — Complete AI & Search Knowledge Profile`,
+    "",
+    `Canonical Domain: ${BUSINESS.domain}`,
+    `Phone / WhatsApp: ${BUSINESS.phoneDisplay} (https://wa.me/${BUSINESS.whatsappNumber})`,
+    `Email: ${BUSINESS.email}`,
+    `Coverage: All 21 Counties in ${BUSINESS.serviceArea}`,
+    `Experience: ${BUSINESS.yearsExperience} Years in New Jersey`,
+    `Hours: ${BUSINESS.hoursCompact}`,
+    "",
+    "## Executive Summary",
+    ...BUSINESS.aboutParagraphs,
+    "",
+    `## Complete Catalog of ${TOTAL_SUB_SERVICES} Automotive & NJ DMV Services`,
+    ...SERVICE_CATEGORIES.flatMap((cat) => [
+      "",
+      `### ${cat.name} (${BUSINESS.domain}/services/${cat.slug})`,
+      cat.intro,
+      ...cat.services.map((s) => `- **${s.name}**: ${s.description}`),
+    ]),
+    "",
+    "## New Jersey Regional & 21-County Coverage",
+    ...NJ_REGIONS.flatMap((r) => [
+      "",
+      `### ${r.region}`,
+      r.tagline,
+      `- Counties: ${r.counties.join(", ")}`,
+      `- Major Cities Served: ${r.majorAreas.join(", ")}`,
+    ]),
+    "",
+    "## Hyper-Local New Jersey Hub Summaries",
+    ...LOCAL_AREA_HUBS.flatMap((area) => [
+      "",
+      `### ${area.name} (${BUSINESS.domain}/service-areas/${area.slug})`,
+      area.keyTakeaway,
+      `- Cities: ${area.cities.join(", ")}`,
+      `- Major Corridors: ${area.corridors.join(", ")}`,
+    ]),
+    "",
+    "## Frequently Asked Questions (Verified Answers)",
+    ...CATEGORIZED_FAQS.flatMap((group) => [
+      "",
+      `### ${group.category}`,
+      ...group.items.flatMap((item) => [
+        `**Q: ${item.question}**`,
+        `A: ${item.answer}`,
+        "",
+      ]),
+    ]),
+    "## Detailed New Jersey Automotive Guides",
+    ...BLOG_POSTS.flatMap((post) => [
+      "",
+      `### ${post.title} (${BUSINESS.domain}/blog/${post.slug})`,
+      `Target Area: ${post.targetAreaLabel}`,
+      `Summary Answer: ${post.quickAnswer}`,
+    ]),
+    "",
+    "## Important Disclosure",
+    `${BUSINESS.name} is an independent private automotive service and DMV documentation assistance provider in New Jersey and is not a government branch of the NJ MVC.`,
+    "",
+  ];
+
+  return new Response(sections.join("\n"), {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=3600, s-maxage=86400",
+    },
+  });
+}

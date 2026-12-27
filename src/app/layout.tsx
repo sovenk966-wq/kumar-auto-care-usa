@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
-import { BUSINESS } from "@/data/business";
+import { BUSINESS, NJ_REGIONS } from "@/data/business";
 import { SERVICE_CATEGORIES } from "@/data/services";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -109,9 +109,37 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       image: `${BUSINESS.domain}/images/hero-auto-care.jpg`,
       telephone: BUSINESS.phoneTel,
       email: BUSINESS.email,
-      areaServed: {
-        "@type": "State",
-        name: "New Jersey",
+      areaServed: [
+        {
+          "@type": "State",
+          name: "New Jersey",
+        },
+        ...NJ_REGIONS.flatMap((r) =>
+          r.counties.map((county) => ({
+            "@type": "AdministrativeArea",
+            name: `${county}, New Jersey`,
+          }))
+        ),
+      ],
+      knowsAbout: [
+        "New Jersey DMV and MVC Vehicle Registration & Title Transfers",
+        "Out-of-State Car Registration Transfers to New Jersey",
+        "Pre-Owned Vehicle Sales, Trade-Ins, and Auto Financing",
+        "Auto Body Repair, Collision Restoration, and Computerized Paint Matching",
+        "Windshield Repair, OEM Auto Glass Replacement, Mobile Glass, and ADAS Calibration",
+        "Laser Car Key Cutting, Transponder Keys, and Smart Key Fob Programming",
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: BUSINESS.phoneTel,
+        email: BUSINESS.email,
+        contactType: "customer service",
+        areaServed: "US-NJ",
+        availableLanguage: ["English", "Hindi"],
+      },
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["h1", "h2"],
       },
       address: {
         "@type": "PostalAddress",

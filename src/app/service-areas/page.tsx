@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { BUSINESS, NJ_REGIONS } from "@/data/business";
 import { SERVICE_CATEGORIES } from "@/data/services";
+import { LOCAL_AREA_HUBS } from "@/data/areas";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
@@ -77,6 +78,45 @@ export default function ServiceAreasPage() {
       </section>
 
       <section className="mx-auto max-w-7xl space-y-8 px-4 pt-10 sm:px-6 lg:px-8 lg:pt-12">
+        {/* 6 Dedicated NJ Regional Hub Landing Pages */}
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+          <span className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
+            Dedicated Regional Service Hubs
+          </span>
+          <h2 className="mt-1 font-display text-2xl font-extrabold text-slate-950">
+            Select Your New Jersey Area
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Explore local service availability, commuter highway coverage, and
+            most-requested DMV &amp; auto services near you.
+          </p>
+          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {LOCAL_AREA_HUBS.map((hub) => (
+              <Link
+                key={hub.slug}
+                href={`/service-areas/${hub.slug}`}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-5 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:bg-white hover:shadow-md"
+              >
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700">
+                    {hub.regionLabel}
+                  </span>
+                  <h3 className="mt-1 font-display text-base font-extrabold text-slate-950 group-hover:text-blue-700">
+                    {hub.name}
+                  </h3>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                    {hub.metaDescription}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-blue-700">
+                  <span>View Local Hub</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* Regional Coverage Cards */}
         {NJ_REGIONS.map((region) => (
           <div

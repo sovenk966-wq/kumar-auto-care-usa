@@ -132,6 +132,14 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/blog"
+                  className="text-slate-300 transition-colors hover:text-white"
+                >
+                  Auto &amp; DMV Guides
+                </Link>
+              </li>
+              <li>
                 <Link href="/faq" className="text-slate-300 transition-colors hover:text-white">
                   FAQs
                 </Link>
@@ -152,6 +160,14 @@ export function Footer() {
                   className="text-slate-400 transition-colors hover:text-white"
                 >
                   XML Sitemap
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/llms.txt"
+                  className="text-slate-400 transition-colors hover:text-white"
+                >
+                  AI / LLM Index
                 </a>
               </li>
             </ul>

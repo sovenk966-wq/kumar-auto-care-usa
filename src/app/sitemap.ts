@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { BUSINESS } from "@/data/business";
 import { SERVICE_CATEGORIES } from "@/data/services";
+import { LOCAL_AREA_HUBS } from "@/data/areas";
+import { BLOG_POSTS } from "@/data/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -27,8 +29,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${BUSINESS.domain}/service-areas`,
       lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.85,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${BUSINESS.domain}/blog`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${BUSINESS.domain}/faq`,
@@ -77,5 +85,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...staticRoutes, ...categoryRoutes];
+  const areaRoutes: MetadataRoute.Sitemap = LOCAL_AREA_HUBS.map((area) => ({
+    url: `${BUSINESS.domain}/service-areas/${area.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.88,
+  }));
+
+  const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
+    url: `${BUSINESS.domain}/blog/${post.slug}`,
+    lastModified: new Date(post.updatedAt),
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  return [...staticRoutes, ...categoryRoutes, ...areaRoutes, ...blogRoutes];
 }

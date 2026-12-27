@@ -240,13 +240,25 @@ export function Navbar() {
             <Link
               href="/service-areas"
               onClick={closeAll}
-              className={`rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors ${
+              className={`rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
                 isActive("/service-areas")
                   ? "bg-slate-100 text-slate-950"
                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
               }`}
             >
               Service Areas
+            </Link>
+
+            <Link
+              href="/blog"
+              onClick={closeAll}
+              className={`rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
+                isActive("/blog")
+                  ? "bg-slate-100 text-slate-950"
+                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
+              }`}
+            >
+              Guides
             </Link>
 
             <Link
@@ -420,6 +432,7 @@ export function Navbar() {
                 {[
                   { href: "/book", label: "Online Service Booking" },
                   { href: "/service-areas", label: "NJ Service Areas (21 Counties)" },
+                  { href: "/blog", label: "NJ Auto & DMV Guides" },
                   { href: "/faq", label: "Frequently Asked Questions" },
                   { href: "/about", label: "About Kumar Auto Care" },
                   { href: "/contact", label: "Contact & Hours" },

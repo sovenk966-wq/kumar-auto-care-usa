@@ -237,25 +237,21 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
             step: 1,
             label: "Select Services",
             shortLabel: "Services",
-            onClick: () => {
-              if (mobileStep === "details") goBackToMobileServices();
-            },
+            canClick: mobileStep === "details",
           },
           {
             step: 2,
             label: "Your Details",
             shortLabel: "Details",
-            onClick: () => {
-              if (selectedServices.length > 0) goToMobileDetails();
-            },
+            canClick: selectedServices.length > 0 && mobileStep === "select",
           },
           {
             step: 3,
             label: "Send on WhatsApp",
             shortLabel: "WhatsApp",
-            onClick: undefined,
+            canClick: false,
           },
-        ].map(({ step, label, shortLabel, onClick }) => {
+        ].map(({ step, label, shortLabel, canClick }) => {
           const isComplete =
             (step === 1 &&
               (mobileStep === "details" || submittedUrl !== null)) ||
@@ -269,11 +265,17 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
             <button
               key={step}
               type="button"
-              disabled={!onClick}
-              onClick={onClick}
+              disabled={!canClick}
+              onClick={() => {
+                if (step === 1 && mobileStep === "details") {
+                  goBackToMobileServices();
+                } else if (step === 2 && selectedServices.length > 0) {
+                  goToMobileDetails();
+                }
+              }}
               className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-left transition-colors sm:justify-start sm:gap-3 sm:px-3 ${
                 isActive ? "bg-blue-50/80" : ""
-              } ${onClick ? "cursor-pointer" : "cursor-default"}`}
+              } ${canClick ? "cursor-pointer" : "cursor-default"}`}
             >
               <span
                 className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold transition-colors sm:h-8 sm:w-8 sm:text-xs ${

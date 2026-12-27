@@ -127,12 +127,12 @@ export default async function ServiceCategoryPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      {/* Split Executive Category Hero Card */}
-      <section className="bg-grid-slate border-b border-slate-200 bg-white py-10 sm:py-12">
+      {/* Compact Mobile Header + Split Desktop Hero (keeps selectable services immediately above the fold on phones!) */}
+      <section className="bg-grid-slate border-b border-slate-200 bg-white py-5 sm:py-8 lg:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Breadcrumb"
-            className="mb-5 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-500"
+            className="mb-3 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-500"
           >
             <Link href="/" className="hover:text-slate-900">
               Home
@@ -145,7 +145,7 @@ export default async function ServiceCategoryPage({
             <span className="text-blue-700">{category.name}</span>
           </nav>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-700">
                 <CategoryIcon
@@ -154,32 +154,30 @@ export default async function ServiceCategoryPage({
                 />
                 <span>{category.badge}</span>
               </div>
-              <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
+              <h1 className="mt-2.5 font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-4xl lg:text-[42px]">
                 {category.headline}
               </h1>
-              <p className="mt-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-700">
-                {category.subtitle}
-              </p>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-base">
                 {category.intro}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-4 hidden flex-wrap items-center gap-3 sm:flex">
                 <a
                   href={`tel:${BUSINESS.phoneTel}`}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-900 shadow-2xs hover:border-blue-300"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-xs font-bold text-slate-900 shadow-2xs hover:border-blue-300 sm:text-sm"
                 >
                   <Phone className="h-4 w-4 text-blue-700" />
                   <span>Call {BUSINESS.phoneDisplay}</span>
                 </a>
-                <span className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 text-xs font-bold text-slate-700">
+                <span className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 text-xs font-bold text-slate-700">
                   <Clock className="h-4 w-4 text-blue-700" />
                   <span>{category.services.length} Selectable Services</span>
                 </span>
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            {/* Framed photo shown on desktop so mobile users see selectable services immediately above the fold */}
+            <div className="hidden lg:col-span-5 lg:block">
               <div className="overflow-hidden rounded-3xl border border-slate-200 bg-[#0B1220] p-2 shadow-lg">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl">
                   <Image
@@ -187,7 +185,7 @@ export default async function ServiceCategoryPage({
                     alt={category.imageAlt}
                     fill
                     priority
-                    sizes="(max-width: 1024px) 100vw, 480px"
+                    sizes="480px"
                     className="object-cover"
                   />
                 </div>
@@ -197,10 +195,10 @@ export default async function ServiceCategoryPage({
         </div>
       </section>
 
-      {/* Interactive Select-Services -> Details -> WhatsApp Flow */}
+      {/* Interactive Select-Services -> Continue -> Details -> WhatsApp Flow */}
       <Suspense
         fallback={
-          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <div className="h-96 animate-pulse rounded-3xl bg-slate-200/70" />
           </div>
         }
@@ -222,7 +220,7 @@ export default async function ServiceCategoryPage({
             </div>
             <Link
               href="/services"
-              className="text-xs font-bold text-blue-700 hover:underline sm:text-sm"
+              className="shrink-0 whitespace-nowrap text-xs font-bold text-blue-700 hover:underline sm:text-sm"
             >
               View All →
             </Link>

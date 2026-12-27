@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
+  ArrowLeft,
   ArrowRight,
   Check,
   CheckCircle2,
@@ -63,6 +64,8 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
     }
   }
 
+  // On mobile (< lg), show Step 1 (Select Services) FIRST; once user clicks Continue, switch cleanly to Step 2 (Details Form)!
+  const [mobileStep, setMobileStep] = useState<"select" | "details">("select");
   const [query, setQuery] = useState("");
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
@@ -74,8 +77,8 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
   const [submittedMessage, setSubmittedMessage] = useState<string>("");
   const [copied, setCopied] = useState(false);
 
+  const flowTopRef = useRef<HTMLDivElement>(null);
   const formSectionRef = useRef<HTMLDivElement>(null);
-  const servicesSectionRef = useRef<HTMLDivElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
 
   const filteredServices = useMemo(() => {
@@ -101,14 +104,27 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
     );
   };
 
-  const scrollToForm = () => {
-    formSectionRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+  const goToMobileDetails = () => {
+    if (selectedServices.length === 0) return;
+    setFormError(null);
+    setMobileStep("details");
     setTimeout(() => {
-      nameInputRef.current?.focus({ preventScroll: true });
-    }, 450);
+      flowTopRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 30);
+  };
+
+  const goBackToMobileServices = () => {
+    setFormError(null);
+    setMobileStep("select");
+    setTimeout(() => {
+      flowTopRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 30);
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -117,9 +133,10 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
 
     if (selectedServices.length === 0) {
       setFormError(
-        "Please select at least one service from the list before continuing to WhatsApp."
+        "Please select at least one service before continuing to WhatsApp."
       );
-      servicesSectionRef.current?.scrollIntoView({
+      setMobileStep("select");
+      flowTopRef.current?.scrollIntoView({
         behavior: "smooth",
         block: "start",
       });
@@ -173,21 +190,23 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
     }
   };
 
-  const currentStep = submittedUrl ? 3 : selectedServices.length > 0 ? 2 : 1;
-
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-28 pt-8 sm:px-6 lg:px-8 lg:pb-16 lg:pt-10">
-      {/* Category Switcher Card */}
-      <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-        <div className="mb-2.5 flex items-center justify-between">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">
-            Switch Automotive Division
+    <div
+      id="booking-flow"
+      ref={flowTopRef}
+      className="scroll-mt-20 mx-auto max-w-7xl px-4 pb-28 pt-5 sm:px-6 lg:px-8 lg:pb-16 lg:pt-8"
+    >
+      {/* Category Switcher Bar */}
+      <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs sm:mb-6 sm:p-4">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">
+            Category
           </p>
           <Link
             href="/book"
-            className="text-xs font-bold text-blue-700 hover:underline"
+            className="shrink-0 whitespace-nowrap text-xs font-bold text-blue-700 hover:underline"
           >
-            All-In-One Wizard →
+            Change / Wizard →
           </Link>
         </div>
         <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5">
@@ -196,8 +215,8 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
             return (
               <Link
                 key={cat.slug}
-                href={`/services/${cat.slug}`}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-all sm:text-sm ${
+                href={`/services/${cat.slug}#booking-flow`}
+                className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition-all sm:px-3.5 sm:py-2.5 sm:text-sm ${
                   isActive
                     ? "border-blue-700 bg-blue-700 text-white shadow-xs"
                     : "border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-200 hover:bg-white hover:text-blue-700"
@@ -205,84 +224,115 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
               >
                 <CategoryIcon name={cat.iconName} className="h-4 w-4" />
                 <span>{cat.shortName}</span>
-                <span
-                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                    isActive
-                      ? "bg-white/20 text-white"
-                      : "bg-slate-200/80 text-slate-600"
-                  }`}
-                >
-                  {cat.services.length}
-                </span>
               </Link>
             );
           })}
         </div>
       </div>
 
-      {/* 3-Step Visual Progress Header Card */}
-      <div className="mb-8 grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs sm:gap-4 sm:p-4">
+      {/* Crisp, Zero-Truncation 3-Step Bar */}
+      <div className="mb-5 grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-200 bg-white p-2.5 shadow-2xs sm:mb-8 sm:gap-4 sm:p-4">
         {[
-          { step: 1, label: "Select Services", shortLabel: "Services" },
-          { step: 2, label: "Your Details", shortLabel: "Details" },
-          { step: 3, label: "Send on WhatsApp", shortLabel: "WhatsApp" },
-        ].map(({ step, label, shortLabel }) => {
-          const isComplete = currentStep > step;
-          const isActive = currentStep === step;
+          {
+            step: 1,
+            label: "Select Services",
+            shortLabel: "Services",
+            onClick: () => {
+              if (mobileStep === "details") goBackToMobileServices();
+            },
+          },
+          {
+            step: 2,
+            label: "Your Details",
+            shortLabel: "Details",
+            onClick: () => {
+              if (selectedServices.length > 0) goToMobileDetails();
+            },
+          },
+          {
+            step: 3,
+            label: "Send on WhatsApp",
+            shortLabel: "WhatsApp",
+            onClick: undefined,
+          },
+        ].map(({ step, label, shortLabel, onClick }) => {
+          const isComplete =
+            (step === 1 &&
+              (mobileStep === "details" || submittedUrl !== null)) ||
+            (step === 2 && submittedUrl !== null);
+          const isActive =
+            (step === 1 && mobileStep === "select" && !submittedUrl) ||
+            (step === 2 && mobileStep === "details" && !submittedUrl) ||
+            (step === 3 && submittedUrl !== null);
+
           return (
-            <div
+            <button
               key={step}
-              className={`flex items-center gap-2 rounded-xl p-2 transition-colors sm:gap-3 ${
-                isActive ? "bg-blue-50/70" : ""
-              }`}
+              type="button"
+              disabled={!onClick}
+              onClick={onClick}
+              className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-left transition-colors sm:justify-start sm:gap-3 sm:px-3 ${
+                isActive ? "bg-blue-50/80" : ""
+              } ${onClick ? "cursor-pointer" : "cursor-default"}`}
             >
               <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold transition-colors sm:h-9 sm:w-9 sm:text-sm ${
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold transition-colors sm:h-8 sm:w-8 sm:text-xs ${
                   isComplete
                     ? "bg-[#0B1220] text-white"
                     : isActive
-                      ? "bg-blue-700 text-white shadow-xs"
+                      ? "bg-blue-700 text-white"
                       : "bg-slate-100 text-slate-500"
                 }`}
               >
-                {isComplete ? <Check className="h-4 w-4" /> : step}
+                {isComplete ? <Check className="h-3.5 w-3.5" /> : step}
               </span>
-              <span className="min-w-0">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Step 0{step}
-                </span>
-                <span
-                  className={`block truncate text-xs font-bold sm:text-sm ${
-                    isActive
-                      ? "text-blue-700"
-                      : isComplete
-                        ? "text-slate-950"
-                        : "text-slate-500"
-                  }`}
-                >
-                  <span className="hidden sm:inline">{label}</span>
-                  <span className="sm:hidden">{shortLabel}</span>
-                </span>
+              <span
+                className={`text-xs font-extrabold sm:text-sm ${
+                  isActive
+                    ? "text-blue-700"
+                    : isComplete
+                      ? "text-slate-950"
+                      : "text-slate-500"
+                }`}
+              >
+                <span className="hidden sm:inline">{label}</span>
+                <span className="sm:hidden">{shortLabel}</span>
               </span>
-            </div>
+            </button>
           );
         })}
       </div>
 
-      {/* Main Split Booking Layout */}
+      {/* Main Layout: Guided 2-Screen Step View on Mobile (< lg), Split 2-Column Dashboard on Desktop (lg+) */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        {/* LEFT COLUMN: Selectable Sub-Service Cards */}
-        <div ref={servicesSectionRef} className="scroll-mt-24 lg:col-span-7">
-          <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        {/* STEP 1 COLUMN: Selectable Sub-Service Cards */}
+        <div
+          className={`lg:col-span-7 ${
+            mobileStep === "details" ? "hidden lg:block" : "block"
+          }`}
+        >
+          <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-700">
-                Step 01 · Choose Options
+                Step 1 · Tap to Select
               </span>
-              <h2 className="mt-0.5 font-display text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
-                Select Your {category.shortName} Service(s)
+              <h2 className="mt-0.5 font-display text-lg font-extrabold tracking-tight text-slate-950 sm:text-2xl">
+                Which service do you need?
               </h2>
+              <p className="mt-0.5 text-xs text-slate-500">
+                You can select one or multiple options below.
+              </p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 flex-col items-end gap-1">
+              <span
+                className={`rounded-full px-3 py-1 text-xs font-extrabold ${
+                  selectedIds.length > 0
+                    ? "bg-blue-700 text-white"
+                    : "bg-slate-100 text-slate-600"
+                }`}
+              >
+                {selectedIds.length} selected
+              </span>
               {selectedIds.length > 0 && (
                 <button
                   type="button"
@@ -290,19 +340,16 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                     setSelectedIds([]);
                     setSubmittedUrl(null);
                   }}
-                  className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-100 hover:text-slate-800 cursor-pointer"
+                  className="text-[11px] font-bold text-slate-500 hover:text-slate-800 cursor-pointer"
                 >
-                  Clear ({selectedIds.length})
+                  Clear all
                 </button>
               )}
-              <span className="rounded-full bg-[#0B1220] px-3 py-1 text-xs font-bold text-white">
-                {selectedIds.length} selected
-              </span>
             </div>
           </div>
 
           {category.services.length > 6 && (
-            <div className="relative mb-4">
+            <div className="relative mb-3.5">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-slate-400" />
               <input
                 id="category-service-filter"
@@ -310,14 +357,15 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={`Filter ${category.shortName.toLowerCase()} services...`}
+                placeholder={`Search ${category.shortName.toLowerCase()} options...`}
                 aria-label={`Filter ${category.name} services`}
-                className="min-h-[48px] w-full rounded-2xl border border-slate-200 bg-white pl-10 pr-4 text-base text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+                className="min-h-[46px] w-full rounded-2xl border border-slate-200 bg-white pl-10 pr-4 text-base text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
               />
             </div>
           )}
 
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+          {/* Clean, Scannable Service Selection Cards */}
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3.5">
             {filteredServices.map((service) => {
               const isSelected = selectedIds.includes(service.id);
               return (
@@ -326,13 +374,13 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                   type="button"
                   onClick={() => toggleService(service.id)}
                   aria-pressed={isSelected}
-                  className={`group flex h-full w-full flex-col rounded-2xl border-2 p-4 text-left transition-all cursor-pointer sm:p-5 ${
+                  className={`group flex w-full items-start gap-3.5 rounded-2xl border-2 p-4 text-left transition-all cursor-pointer sm:h-full sm:flex-col sm:p-5 ${
                     isSelected
-                      ? "border-blue-700 bg-blue-50/50 shadow-md shadow-blue-900/5"
+                      ? "border-blue-700 bg-blue-50/70 shadow-md shadow-blue-900/5"
                       : "border-slate-200 bg-white hover:border-blue-300 hover:shadow-sm"
                   }`}
                 >
-                  <div className="flex w-full items-start justify-between gap-3">
+                  <div className="flex w-full items-start gap-3">
                     <span
                       className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border-2 transition-colors ${
                         isSelected
@@ -346,16 +394,19 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                     </span>
 
                     <div className="min-w-0 flex-1">
-                      <span
-                        className={`block font-display text-[15px] font-bold leading-snug ${
-                          isSelected ? "text-blue-950" : "text-slate-950"
-                        }`}
-                      >
-                        {service.name}
-                      </span>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span
+                          className={`font-display text-[15px] font-extrabold leading-snug ${
+                            isSelected ? "text-blue-950" : "text-slate-950"
+                          }`}
+                        >
+                          {service.name}
+                        </span>
+                      </div>
+
                       {service.highlight && (
                         <span
-                          className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                          className={`mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                             isSelected
                               ? "bg-blue-700 text-white"
                               : "bg-slate-100 text-slate-700"
@@ -365,21 +416,21 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                           {service.highlight}
                         </span>
                       )}
-                      <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-[13px]">
+
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-[13px]">
                         {service.description}
                       </p>
+
+                      <span
+                        className={`mt-2.5 inline-block text-[11px] font-extrabold uppercase tracking-wider ${
+                          isSelected
+                            ? "text-blue-700"
+                            : "text-slate-400 group-hover:text-blue-700"
+                        }`}
+                      >
+                        {isSelected ? "✓ Selected" : "+ Tap to Select"}
+                      </span>
                     </div>
-                  </div>
-                  <div className="mt-auto flex items-center justify-end border-t border-slate-100 pt-3">
-                    <span
-                      className={`text-[11px] font-bold uppercase tracking-wider ${
-                        isSelected
-                          ? "text-blue-700"
-                          : "text-slate-400 group-hover:text-blue-700"
-                      }`}
-                    >
-                      {isSelected ? "✓ Selected" : "+ Add to Request"}
-                    </span>
                   </div>
                 </button>
               );
@@ -402,26 +453,41 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
           )}
         </div>
 
-        {/* RIGHT COLUMN: Sticky Executive Booking Summary & Form Card */}
+        {/* STEP 2 COLUMN: Customer Details Form & WhatsApp Handoff */}
         <div
           id="booking-details-form"
           ref={formSectionRef}
-          className="scroll-mt-24 lg:sticky lg:top-24 lg:col-span-5"
+          className={`scroll-mt-24 lg:sticky lg:top-24 lg:col-span-5 ${
+            mobileStep === "select" ? "hidden lg:block" : "block"
+          }`}
         >
+          {/* Mobile Back Button to edit services */}
+          <div className="mb-3 lg:hidden">
+            <button
+              type="button"
+              onClick={goBackToMobileServices}
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-extrabold text-slate-800 shadow-2xs active:bg-slate-50 cursor-pointer"
+            >
+              <ArrowLeft className="h-4 w-4 text-blue-700" />
+              <span>
+                Back to Change Services ({selectedServices.length} Selected)
+              </span>
+            </button>
+          </div>
+
           <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_12px_36px_-8px_rgba(15,23,42,0.1)]">
             <div className="bg-[#0B1220] px-5 py-5 text-white sm:px-6">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-blue-400">
                   <WhatsAppIcon className="h-4 w-4 text-blue-400" />
-                  Step 02 · Direct Booking Summary
+                  Step 2 · Your Details
                 </span>
                 <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-slate-200">
-                  {selectedServices.length} item
-                  {selectedServices.length === 1 ? "" : "s"}
+                  {selectedServices.length} selected
                 </span>
               </div>
               <h3 className="mt-1 font-display text-lg font-extrabold">
-                Enter Your Details &amp; Continue
+                Enter Name &amp; Number to Continue
               </h3>
             </div>
 
@@ -432,13 +498,22 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
             >
               {/* Selected Services Summary Card */}
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  Selected in {category.shortName}
-                </span>
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    Selected in {category.shortName}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={goBackToMobileServices}
+                    className="text-[11px] font-bold text-blue-700 hover:underline lg:hidden cursor-pointer"
+                  >
+                    + Add More
+                  </button>
+                </div>
                 {selectedServices.length === 0 ? (
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-                    No services selected yet. Tap one or more service cards to
-                    add them to your request.
+                    Select one or more services on the left to add them to your
+                    WhatsApp booking request.
                   </p>
                 ) : (
                   <div className="mt-2 flex flex-wrap gap-1.5">
@@ -447,7 +522,7 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                         key={item.id}
                         className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 ring-1 ring-blue-200"
                       >
-                        <span className="max-w-[200px] truncate">
+                        <span className="max-w-[220px] truncate">
                           {item.name}
                         </span>
                         <button
@@ -656,36 +731,35 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
         </div>
       </div>
 
-      {/* Mobile Sticky Bottom Continue Bar */}
-      <div
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-lg lg:hidden"
-        style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
-      >
-        <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
-          <div className="min-w-0">
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              {category.shortName}
-            </span>
-            <span className="block truncate text-sm font-extrabold text-slate-950">
-              {selectedIds.length === 0
-                ? "Tap services above"
-                : `${selectedIds.length} service${
-                    selectedIds.length === 1 ? "" : "s"
-                  } selected`}
-            </span>
+      {/* MOBILE SLIDE-UP CONTINUE BAR: Appears immediately at the bottom ONLY when >=1 service is selected in Step 1! */}
+      {mobileStep === "select" && selectedServices.length > 0 && (
+        <div
+          className="fixed bottom-0 left-0 right-0 z-50 border-t border-blue-200 bg-white px-4 py-3 shadow-[0_-12px_32px_rgba(15,23,42,0.14)] lg:hidden"
+          style={{
+            paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))",
+          }}
+        >
+          <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <span className="block text-[11px] font-bold uppercase tracking-wider text-blue-700">
+                ✓ {selectedServices.length} Service
+                {selectedServices.length === 1 ? "" : "s"} Selected
+              </span>
+              <span className="block truncate text-xs font-bold text-slate-700">
+                {selectedServices.map((s) => s.name).join(", ")}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={goToMobileDetails}
+              className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 text-sm font-extrabold text-white shadow-md shadow-blue-900/20 transition-all active:scale-[0.98] cursor-pointer"
+            >
+              <span>Continue</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={scrollToForm}
-            className={`inline-flex min-h-[46px] shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-bold text-white shadow-sm transition-all active:scale-[0.98] cursor-pointer ${
-              selectedIds.length > 0 ? "bg-blue-700" : "bg-[#0B1220]"
-            }`}
-          >
-            <span>Continue</span>
-            <ArrowRight className="h-4 w-4" />
-          </button>
         </div>
-      </div>
+      )}
     </div>
   );
 }

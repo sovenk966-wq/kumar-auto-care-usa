@@ -4,7 +4,7 @@ import { BUSINESS, NJ_REGIONS } from "@/data/business";
 import { SERVICE_CATEGORIES } from "@/data/services";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { MobileActionBar } from "@/components/MobileActionBar";
+import { FloatingContactButtons } from "@/components/FloatingContactButtons";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -196,7 +196,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
-        <MobileActionBar />
+        <FloatingContactButtons />
       </body>
     </html>
   );

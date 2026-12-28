@@ -131,11 +131,11 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
             <Link
               href="/"
               onClick={closeAll}
-              className={`rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors ${
+              className={`whitespace-nowrap rounded-xl px-2.5 py-2 text-[13.5px] font-semibold transition-colors xl:px-3 xl:text-sm ${
                 isActive("/")
                   ? "bg-slate-100 text-slate-950"
                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
@@ -150,7 +150,7 @@ export function Navbar() {
                 onClick={() => setServicesOpen((prev) => !prev)}
                 aria-expanded={servicesOpen}
                 aria-haspopup="menu"
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex whitespace-nowrap items-center gap-1 rounded-xl px-2.5 py-2 text-[13.5px] font-semibold transition-colors cursor-pointer xl:px-3 xl:text-sm ${
                   isActive("/services")
                     ? "bg-slate-100 text-slate-950"
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
@@ -243,7 +243,7 @@ export function Navbar() {
             <Link
               href="/home-service"
               onClick={closeAll}
-              className={`rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
+              className={`whitespace-nowrap rounded-xl px-2.5 py-2 text-[13.5px] font-semibold transition-colors xl:px-3 xl:text-sm ${
                 isActive("/home-service")
                   ? "bg-blue-50 text-blue-700"
                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
@@ -255,7 +255,7 @@ export function Navbar() {
             <Link
               href="/service-areas"
               onClick={closeAll}
-              className={`rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
+              className={`whitespace-nowrap rounded-xl px-2.5 py-2 text-[13.5px] font-semibold transition-colors xl:px-3 xl:text-sm ${
                 isActive("/service-areas")
                   ? "bg-slate-100 text-slate-950"
                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
@@ -267,7 +267,7 @@ export function Navbar() {
             <Link
               href="/blog"
               onClick={closeAll}
-              className={`rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
+              className={`whitespace-nowrap rounded-xl px-2.5 py-2 text-[13.5px] font-semibold transition-colors xl:px-3 xl:text-sm ${
                 isActive("/blog")
                   ? "bg-slate-100 text-slate-950"
                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
@@ -279,7 +279,7 @@ export function Navbar() {
             <Link
               href="/faq"
               onClick={closeAll}
-              className={`rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors ${
+              className={`hidden whitespace-nowrap rounded-xl px-2.5 py-2 text-[13.5px] font-semibold transition-colors xl:inline-flex xl:px-3 xl:text-sm ${
                 isActive("/faq")
                   ? "bg-slate-100 text-slate-950"
                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
@@ -291,7 +291,7 @@ export function Navbar() {
             <Link
               href="/about"
               onClick={closeAll}
-              className={`rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors ${
+              className={`hidden whitespace-nowrap rounded-xl px-2.5 py-2 text-[13.5px] font-semibold transition-colors xl:inline-flex xl:px-3 xl:text-sm ${
                 isActive("/about")
                   ? "bg-slate-100 text-slate-950"
                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
@@ -303,7 +303,7 @@ export function Navbar() {
             <Link
               href="/contact"
               onClick={closeAll}
-              className={`rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors ${
+              className={`whitespace-nowrap rounded-xl px-2.5 py-2 text-[13.5px] font-semibold transition-colors xl:px-3 xl:text-sm ${
                 isActive("/contact")
                   ? "bg-slate-100 text-slate-950"
                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
@@ -314,23 +314,23 @@ export function Navbar() {
           </nav>
 
           {/* Desktop Action Buttons */}
-          <div className="hidden items-center gap-2.5 lg:flex">
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
             <a
               href={buildGeneralWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 shadow-2xs transition-all hover:border-blue-300 hover:bg-blue-50/50"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-900 shadow-2xs transition-all hover:border-blue-300 hover:bg-blue-50/50 xl:px-3.5 xl:text-sm"
             >
-              <WhatsAppIcon className="h-4 w-4 text-blue-700" />
+              <WhatsAppIcon className="h-4 w-4 shrink-0 text-blue-700" />
               <span>WhatsApp</span>
             </a>
             <Link
               href="/book"
               onClick={closeAll}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-blue-900/15 transition-all hover:bg-blue-800 active:scale-[0.98]"
+              className="inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-xl bg-blue-700 px-3.5 py-2.5 text-xs font-bold text-white shadow-sm shadow-blue-900/15 transition-all hover:bg-blue-800 active:scale-[0.98] xl:px-4 xl:text-sm"
             >
               <span>Book a Service</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 shrink-0" />
             </Link>
           </div>
 

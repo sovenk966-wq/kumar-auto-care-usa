@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Clock,
   FileCheck2,
+  Home,
   KeyRound,
   ListChecks,
   Mail,
@@ -17,7 +18,7 @@ import {
   ShieldCheck,
   SprayCan,
 } from "lucide-react";
-import { BUSINESS, FAQS, NJ_REGIONS } from "@/data/business";
+import { BUSINESS, FAQS, HOME_SERVICES_OFFERED, NJ_REGIONS } from "@/data/business";
 import { SERVICE_CATEGORIES, TOTAL_SUB_SERVICES } from "@/data/services";
 import { LOCAL_AREA_HUBS } from "@/data/areas";
 import { BLOG_POSTS } from "@/data/blog";
@@ -25,6 +26,7 @@ import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import { ServiceCategoryCard } from "@/components/ServiceCategoryCard";
 import { HeroQuickBookCard } from "@/components/HeroQuickBookCard";
 import { QuickBookingLauncher } from "@/components/QuickBookingLauncher";
+import { NewJerseyMapCard } from "@/components/NewJerseyMapCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
@@ -58,31 +60,41 @@ export default function HomePage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             {/* Left Column: Value Proposition + KPI Cards */}
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3.5 py-1.5 text-xs font-bold tracking-wide text-blue-700 shadow-2xs">
-                <Award className="h-3.5 w-3.5 text-blue-700" />
-                <span>{BUSINESS.yearsExperience} Years Serving All of New Jersey</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-blue-700 shadow-2xs">
+                  <MapPin className="h-3.5 w-3.5 text-blue-700" />
+                  <span>Location: New Jersey, USA</span>
+                </span>
+                <Link
+                  href="/home-service"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold tracking-wide text-slate-800 shadow-2xs transition-colors hover:border-blue-300 hover:text-blue-700"
+                >
+                  <Home className="h-3.5 w-3.5 text-blue-700" />
+                  <span>Home &amp; Mobile Service Available</span>
+                </Link>
               </div>
 
-              <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-slate-950 sm:text-5xl lg:text-[52px]">
-                New Jersey&apos;s Complete{" "}
-                <span className="text-blue-700">Auto Care</span> &amp; DMV
-                Service Center.
+              <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-slate-950 sm:text-5xl lg:text-[50px]">
+                New Jersey, USA&apos;s Complete{" "}
+                <span className="text-blue-700">Auto Care, Home Service</span>{" "}
+                &amp; DMV Center.
               </h1>
 
               <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                {BUSINESS.servicesSubtitle} Choose from NJ DMV Paperwork, Buy ·
-                Sell · Trade · Finance, Auto Body &amp; Paint, OEM Auto Glass,
-                and Smart Car Key Making — select your service online and confirm
-                directly via WhatsApp.
+                Serving drivers across <strong>New Jersey, USA</strong> with
+                at-home &amp; mobile windshield replacement, mobile car key
+                making &amp; lockouts, NJ DMV paperwork, Auto Body &amp; Paint,
+                and Buy · Sell · Trade · Finance — book online via WhatsApp in
+                60 seconds.
               </p>
 
               {/* Quick Trust Pill Row */}
               <div className="mt-5 flex flex-wrap gap-2">
                 {[
-                  "All Makes & Models",
+                  "Location: New Jersey, USA",
+                  "At-Home & Mobile Dispatch",
                   "Direct Insurance Claims",
-                  "Mobile Glass Available",
-                  "Free Collision Estimates",
+                  "All Makes & Models",
                 ].map((tag) => (
                   <span
                     key={tag}
@@ -146,9 +158,9 @@ export default function HomePage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220]/85 via-transparent to-transparent" />
                   <div className="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0B1220]/85 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
-                      <ShieldCheck className="h-4 w-4 text-blue-400" />
-                      <span>Trusted New Jersey Automotive Hub</span>
+                    <span className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0B1220]/90 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
+                      <MapPin className="h-4 w-4 text-blue-400" />
+                      <span>Service Location: New Jersey, USA</span>
                     </span>
                     <a
                       href={`tel:${BUSINESS.phoneTel}`}
@@ -422,29 +434,64 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 5: NEW JERSEY 21-COUNTY SERVICE COVERAGE CARDS (LOCAL SEO) */}
+      {/* SECTION 5: AT-HOME & MOBILE AUTO SERVICE + NEW JERSEY, USA LOCATION MAP */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
-              Statewide Coverage
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
+              <Home className="h-3.5 w-3.5" />
+              <span>At-Home &amp; Mobile Auto Service · New Jersey, USA</span>
             </span>
             <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-              Serving drivers across all 21 New Jersey counties
+              We come to your home or office across New Jersey, USA
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Whether you&apos;re in Central, Northern, or Southern New Jersey,
-              our team provides dependable DMV paperwork, auto care, glass, key,
-              and vehicle services.
+              Need mobile windshield replacement in your driveway, on-site car
+              key making &amp; lockout rescue, or from-home NJ DMV paperwork
+              help? Book doorstep service across all 21 counties in New Jersey,
+              USA.
             </p>
           </div>
           <Link
-            href="/service-areas"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-blue-700 hover:underline"
+            href="/home-service"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white shadow-2xs transition-colors hover:bg-blue-800"
           >
-            <span>View Full NJ Service Areas</span>
+            <span>Explore Home Service</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
+        </div>
+
+        {/* Top 3 Doorstep / Home Service Cards */}
+        <div className="mb-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {HOME_SERVICES_OFFERED.slice(0, 3).map((hs) => (
+            <Link
+              key={hs.title}
+              href={`/services/${hs.categorySlug}#booking-flow`}
+              className="group flex flex-col justify-between rounded-3xl border border-blue-100 bg-white p-6 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
+            >
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-extrabold text-blue-700">
+                  <Home className="h-3 w-3" />
+                  <span>{hs.badge}</span>
+                </span>
+                <h3 className="mt-3.5 font-display text-lg font-extrabold text-slate-950 group-hover:text-blue-700">
+                  {hs.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  {hs.description}
+                </p>
+              </div>
+              <span className="mt-5 inline-flex items-center gap-1.5 border-t border-slate-100 pt-3.5 text-xs font-extrabold text-blue-700">
+                <span>Book Home Service in NJ</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+
+        {/* Interactive Location: New Jersey, USA Map Card */}
+        <div className="mb-10">
+          <NewJerseyMapCard compact />
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

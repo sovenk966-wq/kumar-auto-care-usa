@@ -11,6 +11,7 @@ export function ContactWhatsAppForm() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [customerLocation, setCustomerLocation] = useState("");
   const [category, setCategory] = useState(SERVICE_CATEGORIES[0].name);
   const [message, setMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -38,6 +39,7 @@ export function ContactWhatsAppForm() {
       phone,
       email,
       category,
+      customerLocation,
       message,
     });
     setReadyUrl(url);
@@ -156,6 +158,28 @@ export function ContactWhatsAppForm() {
             <option value="General Inquiry">General Inquiry</option>
           </select>
         </div>
+      </div>
+
+      <div>
+        <label
+          htmlFor="contact-location"
+          className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700"
+        >
+          Your City / ZIP in New Jersey, USA{" "}
+          <span className="font-normal normal-case text-slate-400">
+            (Optional)
+          </span>
+        </label>
+        <input
+          id="contact-location"
+          name="location"
+          type="text"
+          autoComplete="address-level2"
+          value={customerLocation}
+          onChange={(e) => setCustomerLocation(e.target.value)}
+          placeholder="e.g. Edison, Newark, Jersey City, Cherry Hill, NJ"
+          className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+        />
       </div>
 
       <div>

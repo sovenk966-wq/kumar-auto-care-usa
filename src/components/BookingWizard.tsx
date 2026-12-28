@@ -23,6 +23,11 @@ import {
 import { CategoryIcon } from "./CategoryIcon";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
+const SERVICE_MODES = [
+  "Home / Mobile Service (At My NJ Location)",
+  "Standard Appointment / Consultation",
+] as const;
+
 const TIMING_OPTIONS = [
   "Today / Urgent",
   "Tomorrow",
@@ -36,6 +41,8 @@ export function BookingWizard() {
     SERVICE_CATEGORIES[0].slug
   );
   const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([]);
+  const [serviceMode, setServiceMode] = useState<string>(SERVICE_MODES[0]);
+  const [customerLocation, setCustomerLocation] = useState("");
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [vehicleInfo, setVehicleInfo] = useState("");
@@ -120,6 +127,8 @@ export function BookingWizard() {
     const payload = {
       categoryName: activeCategory.name,
       selectedServices: selectedServices.map((s) => s.name),
+      serviceMode,
+      customerLocation: customerLocation.trim() || undefined,
       customerName: customerName.trim(),
       customerPhone: customerPhone.trim(),
       vehicleInfo: vehicleInfo.trim() || undefined,
@@ -467,6 +476,59 @@ export function BookingWizard() {
                 <span>{error}</span>
               </div>
             )}
+
+            <div>
+              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+                Service Preference (New Jersey, USA)
+              </span>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {SERVICE_MODES.map((mode) => {
+                  const isActive = serviceMode === mode;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => setServiceMode(mode)}
+                      className={`flex min-h-[42px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left text-xs font-bold transition-all cursor-pointer ${
+                        isActive
+                          ? "border-blue-700 bg-blue-50/80 text-blue-950"
+                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                      }`}
+                    >
+                      <span>{mode}</span>
+                      <span
+                        className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border ${
+                          isActive
+                            ? "border-blue-700 bg-blue-700 text-white"
+                            : "border-slate-300 bg-white"
+                        }`}
+                      >
+                        {isActive && <Check className="h-3 w-3 stroke-[3]" />}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="wizard-location"
+                className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700"
+              >
+                Your City / ZIP in New Jersey, USA (Optional)
+              </label>
+              <input
+                id="wizard-location"
+                name="location"
+                type="text"
+                autoComplete="address-level2"
+                value={customerLocation}
+                onChange={(e) => setCustomerLocation(e.target.value)}
+                placeholder="e.g. Edison, NJ 08820 / Home or Office"
+                className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+              />
+            </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>

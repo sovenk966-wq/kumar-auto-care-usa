@@ -15,6 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: `${BUSINESS.domain}/home-service`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.96,
+    },
+    {
       url: `${BUSINESS.domain}/services`,
       lastModified: now,
       changeFrequency: "weekly",

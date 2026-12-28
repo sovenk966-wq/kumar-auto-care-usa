@@ -29,6 +29,11 @@ interface ServiceBookingFlowProps {
   category: ServiceCategory;
 }
 
+const SERVICE_MODES = [
+  "Home / Mobile Service (At My NJ Location)",
+  "Standard Appointment / Consultation",
+] as const;
+
 const TIMING_OPTIONS = [
   "Today / Urgent",
   "Tomorrow",
@@ -67,6 +72,8 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
   // On mobile (< lg), show Step 1 (Select Services) FIRST; once user clicks Continue, switch cleanly to Step 2 (Details Form)!
   const [mobileStep, setMobileStep] = useState<"select" | "details">("select");
   const [query, setQuery] = useState("");
+  const [serviceMode, setServiceMode] = useState<string>(SERVICE_MODES[0]);
+  const [customerLocation, setCustomerLocation] = useState("");
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [vehicleInfo, setVehicleInfo] = useState("");
@@ -162,6 +169,8 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
     const payload = {
       categoryName: category.name,
       selectedServices: selectedServices.map((s) => s.name),
+      serviceMode,
+      customerLocation: customerLocation.trim() || undefined,
       customerName: customerName.trim(),
       customerPhone: customerPhone.trim(),
       vehicleInfo: vehicleInfo.trim() || undefined,
@@ -550,6 +559,63 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                   <span>{formError}</span>
                 </div>
               )}
+
+              {/* Home / Mobile Service vs Standard Preference */}
+              <div>
+                <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+                  Service Preference (New Jersey, USA)
+                </span>
+                <div className="grid grid-cols-1 gap-2">
+                  {SERVICE_MODES.map((mode) => {
+                    const isActive = serviceMode === mode;
+                    return (
+                      <button
+                        key={mode}
+                        type="button"
+                        onClick={() => setServiceMode(mode)}
+                        className={`flex min-h-[42px] items-center justify-between rounded-xl border px-3.5 py-2 text-left text-xs font-bold transition-all cursor-pointer ${
+                          isActive
+                            ? "border-blue-700 bg-blue-50/80 text-blue-950"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                        }`}
+                      >
+                        <span>{mode}</span>
+                        <span
+                          className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border ${
+                            isActive
+                              ? "border-blue-700 bg-blue-700 text-white"
+                              : "border-slate-300 bg-white"
+                          }`}
+                        >
+                          {isActive && <Check className="h-3 w-3 stroke-[3]" />}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="booking-location"
+                  className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700"
+                >
+                  Your City / ZIP in New Jersey, USA{" "}
+                  <span className="font-normal normal-case text-slate-400">
+                    (Optional)
+                  </span>
+                </label>
+                <input
+                  id="booking-location"
+                  name="location"
+                  type="text"
+                  autoComplete="address-level2"
+                  value={customerLocation}
+                  onChange={(e) => setCustomerLocation(e.target.value)}
+                  placeholder="e.g. Edison, NJ 08820 / Home or Office"
+                  className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+                />
+              </div>
 
               <div>
                 <label

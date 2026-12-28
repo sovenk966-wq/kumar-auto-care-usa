@@ -13,6 +13,7 @@ import { SERVICE_CATEGORIES } from "@/data/services";
 import { LOCAL_AREA_HUBS } from "@/data/areas";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import { CategoryIcon } from "@/components/CategoryIcon";
+import { NewJerseyMapCard } from "@/components/NewJerseyMapCard";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export const metadata: Metadata = {
@@ -78,6 +79,9 @@ export default function ServiceAreasPage() {
       </section>
 
       <section className="mx-auto max-w-7xl space-y-8 px-4 pt-10 sm:px-6 lg:px-8 lg:pt-12">
+        {/* Visual Location: New Jersey, USA Map Card */}
+        <NewJerseyMapCard compact />
+
         {/* 6 Dedicated NJ Regional Hub Landing Pages */}
         <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
           <span className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">

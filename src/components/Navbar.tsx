@@ -80,11 +80,14 @@ export function Navbar() {
       <div className="border-b border-slate-800 bg-[#0B1220] text-slate-300">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 text-[11px] font-medium sm:px-6 sm:text-xs lg:px-8">
           <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5 text-slate-200">
+            <Link
+              href="/home-service"
+              className="inline-flex items-center gap-1.5 font-semibold text-white transition-colors hover:text-blue-300"
+            >
               <MapPin className="h-3.5 w-3.5 text-blue-400" />
-              <span>Serving All 21 New Jersey Counties</span>
-            </span>
-            <span className="hidden items-center gap-1.5 text-slate-400 md:inline-flex">
+              <span>Location: New Jersey, USA · Home Service Available</span>
+            </Link>
+            <span className="hidden items-center gap-1.5 text-slate-400 lg:inline-flex">
               <Clock className="h-3.5 w-3.5 text-blue-400" />
               <span>{BUSINESS.hoursCompact}</span>
             </span>
@@ -236,6 +239,18 @@ export function Navbar() {
                 </div>
               )}
             </div>
+
+            <Link
+              href="/home-service"
+              onClick={closeAll}
+              className={`rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
+                isActive("/home-service")
+                  ? "bg-blue-50 text-blue-700"
+                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
+              }`}
+            >
+              Home Service
+            </Link>
 
             <Link
               href="/service-areas"
@@ -430,12 +445,13 @@ export function Navbar() {
                 </div>
 
                 {[
+                  { href: "/home-service", label: "Home & Mobile Service (NJ, USA)" },
                   { href: "/book", label: "Online Service Booking" },
                   { href: "/service-areas", label: "NJ Service Areas (21 Counties)" },
                   { href: "/blog", label: "NJ Auto & DMV Guides" },
                   { href: "/faq", label: "Frequently Asked Questions" },
                   { href: "/about", label: "About Kumar Auto Care" },
-                  { href: "/contact", label: "Contact & Hours" },
+                  { href: "/contact", label: "Contact & Location (New Jersey, USA)" },
                 ].map((link) => (
                   <Link
                     key={link.href}

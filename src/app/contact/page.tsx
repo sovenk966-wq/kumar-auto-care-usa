@@ -5,11 +5,12 @@ import { ChevronRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { BUSINESS } from "@/data/business";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import { ContactWhatsAppForm } from "@/components/ContactWhatsAppForm";
+import { NewJerseyMapCard } from "@/components/NewJerseyMapCard";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Call, WhatsApp or Email in New Jersey",
-  description: `Reach ${BUSINESS.name} across ${BUSINESS.serviceArea}. Call or WhatsApp ${BUSINESS.phoneDisplay}, or email ${BUSINESS.email}. Hours: ${BUSINESS.hoursCompact}.`,
+  title: "Contact & Service Location: New Jersey, USA | Home Auto Service",
+  description: `Contact ${BUSINESS.name} — Service Location: New Jersey, USA (Home & Mobile Service across all 21 NJ counties). Call or WhatsApp ${BUSINESS.phoneDisplay}, or email ${BUSINESS.email}.`,
   alternates: {
     canonical: "/contact",
   },
@@ -32,14 +33,15 @@ export default function ContactPage() {
           </nav>
 
           <span className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
-            Direct Support &amp; Scheduling
+            Service Location: New Jersey, USA · Home &amp; Mobile Care
           </span>
           <h1 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
             Contact {BUSINESS.name}
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            Reach out anytime by phone, WhatsApp, or email for service
-            estimates, DMV documentation questions, and appointments.
+            Location: <strong>New Jersey, USA</strong> — reach out anytime by
+            phone, WhatsApp, or email for at-home mobile auto service, DMV
+            documentation help, and estimates.
           </p>
         </div>
       </section>
@@ -108,6 +110,11 @@ export default function ContactPage() {
               </span>
             </div>
           </a>
+        </div>
+
+        {/* Visual New Jersey, USA Location Map Card */}
+        <div className="mt-8">
+          <NewJerseyMapCard compact />
         </div>
 
         {/* Form + Hours Split */}

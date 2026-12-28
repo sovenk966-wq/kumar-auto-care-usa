@@ -5,6 +5,8 @@ export interface ServiceWhatsAppPayload {
   selectedServices: string[];
   customerName: string;
   customerPhone: string;
+  serviceMode?: string;
+  customerLocation?: string;
   vehicleInfo?: string;
   preferredTiming?: string;
   notes?: string;
@@ -15,6 +17,7 @@ export interface ContactWhatsAppPayload {
   phone: string;
   email?: string;
   category?: string;
+  customerLocation?: string;
   message: string;
 }
 
@@ -23,7 +26,7 @@ const WHATSAPP_BASE = `https://wa.me/${BUSINESS.whatsappNumber}`;
 export function buildGeneralWhatsAppUrl(customMessage?: string): string {
   const text =
     customMessage?.trim() ||
-    `Hello ${BUSINESS.name}, I would like to inquire about your automotive services.`;
+    `Hello ${BUSINESS.name}, I would like to inquire about your automotive & home/mobile services in New Jersey, USA.`;
   return `${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`;
 }
 
@@ -35,8 +38,18 @@ export function formatServiceBookingMessage(
     "",
     `Category: ${payload.categoryName}`,
     "Selected Service(s):",
-    ...payload.selectedServices.map((service, index) => `${index + 1}. ${service}`),
+    ...payload.selectedServices.map(
+      (service, index) => `${index + 1}. ${service}`
+    ),
     "",
+    `Service Preference: ${
+      payload.serviceMode?.trim() || "Home / Mobile Service (New Jersey, USA)"
+    }`,
+    `Location: ${
+      payload.customerLocation?.trim()
+        ? `${payload.customerLocation.trim()}, New Jersey, USA`
+        : "New Jersey, USA"
+    }`,
     `Name: ${payload.customerName.trim()}`,
     `Phone: ${payload.customerPhone.trim()}`,
   ];
@@ -73,6 +86,11 @@ export function formatContactWhatsAppMessage(
     "",
     `Name: ${payload.name.trim()}`,
     `Phone: ${payload.phone.trim()}`,
+    `Location: ${
+      payload.customerLocation?.trim()
+        ? `${payload.customerLocation.trim()}, New Jersey, USA`
+        : "New Jersey, USA"
+    }`,
   ];
 
   if (payload.email?.trim()) {

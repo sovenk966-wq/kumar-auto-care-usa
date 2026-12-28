@@ -15,10 +15,10 @@ export function Footer() {
         <div className="mb-12 flex flex-col justify-between gap-6 rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8 lg:flex-row lg:items-center">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue-400">
-              New Jersey&apos;s All-In-One Automotive Hub
+              Location: New Jersey, USA · Home &amp; Mobile Auto Service
             </span>
             <h3 className="mt-1 font-display text-xl font-extrabold text-white sm:text-2xl">
-              Select your service online and receive quick confirmation on WhatsApp.
+              Book doorstep mobile service or NJ DMV help online in 60 seconds.
             </h3>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -119,6 +119,14 @@ export function Footer() {
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
+                <Link
+                  href="/home-service"
+                  className="font-semibold text-blue-300 transition-colors hover:text-white"
+                >
+                  Home &amp; Mobile Service
+                </Link>
+              </li>
+              <li>
                 <Link href="/book" className="text-slate-300 transition-colors hover:text-white">
                   Book Online
                 </Link>
@@ -208,9 +216,15 @@ export function Footer() {
                   <span>{BUSINESS.email}</span>
                 </a>
               </li>
-              <li className="inline-flex items-center gap-2.5 text-slate-300">
-                <MapPin className="h-4 w-4 shrink-0 text-slate-400" />
-                <span>{BUSINESS.serviceArea}</span>
+              <li className="inline-flex items-start gap-2.5 text-slate-200">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
+                <span>
+                  <strong className="text-white">Location:</strong>{" "}
+                  {BUSINESS.serviceArea}
+                  <span className="block text-xs text-slate-400">
+                    Home &amp; Mobile Service Across All 21 NJ Counties
+                  </span>
+                </span>
               </li>
               <li className="flex items-start gap-2.5 pt-1 text-xs leading-relaxed text-slate-400">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />

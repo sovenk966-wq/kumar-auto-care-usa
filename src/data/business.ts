@@ -39,6 +39,8 @@ export const BUSINESS = {
   whatsappNumber: "18482831221",
   email: "kumarsunnynj@gmail.com",
   serviceArea: "New Jersey, USA",
+  locationLabel: "Location: New Jersey, USA",
+  serviceLocationBadge: "Service Location: New Jersey, USA · Home & Mobile Service",
   yearsExperience: "20+",
   heroTagline: "Your Trusted Automotive Service in New Jersey",
   servicesSubtitle: "Everything your vehicle needs — all in one place.",
@@ -86,12 +88,83 @@ export const BUSINESS = {
     },
   ] as CoreValue[],
   highlights: [
-    { value: "20+", label: "Years Experience in NJ" },
-    { value: "5", label: "Specialist Divisions" },
-    { value: "46+", label: "Individual Services" },
-    { value: "21", label: "NJ Counties Served" },
+    { value: "20+", label: "Years in New Jersey, USA" },
+    { value: "Home", label: "& Mobile NJ Service" },
+    { value: "46+", label: "Auto & DMV Services" },
+    { value: "21", label: "NJ Counties Covered" },
   ],
 } as const;
+
+export interface HomeServiceFeature {
+  title: string;
+  badge: string;
+  description: string;
+  categorySlug: string;
+  bullets: string[];
+}
+
+export const HOME_SERVICES_OFFERED: HomeServiceFeature[] = [
+  {
+    title: "At-Home & Office Mobile Windshield & Auto Glass",
+    badge: "We Come To Your Driveway",
+    description:
+      "Cracked windshield or shattered side window? Our technicians travel directly to your home, apartment, or workplace anywhere in New Jersey, USA for fast chip repairs and OEM glass replacements.",
+    categorySlug: "auto-glass",
+    bullets: [
+      "Under-30-minute driveway rock chip & crack repair",
+      "Full OEM / OEM-equivalent windshield & door glass installation",
+      "Direct insurance claims assistance across New Jersey, USA",
+    ],
+  },
+  {
+    title: "Mobile Car Key Making, Smart Fobs & Lockout Help",
+    badge: "On-Site Key Lab",
+    description:
+      "Lost your keys at home or locked out in New Jersey, USA? Avoid costly dealership towing — we cut laser keys, program push-to-start fobs, and provide fast lockout assistance right at your vehicle.",
+    categorySlug: "car-key-making",
+    bullets: [
+      "On-site transponder & push-to-start smart key fob programming",
+      "Precision laser key cutting & spare duplicate keys at home",
+      "Emergency vehicle lockout assistance & broken key extraction",
+    ],
+  },
+  {
+    title: "Remote-First New Jersey DMV Paperwork Assistance",
+    badge: "Skip NJ DMV Lines",
+    description:
+      "Start your NJ registration, car title transfer, out-of-state transfer, duplicate title, or license plate paperwork from the comfort of your home in New Jersey, USA via WhatsApp & phone guidance.",
+    categorySlug: "dmv-services",
+    bullets: [
+      "Document pre-check from home so zero forms get rejected",
+      "Out-of-state to New Jersey title & registration transfers",
+      "New registrations, renewals, duplicate titles & NJ plates",
+    ],
+  },
+  {
+    title: "From-Home Collision & Paint Photo Estimates",
+    badge: "Free Remote Estimate",
+    description:
+      "Request your free Auto Body & Paint estimate from home anywhere in New Jersey, USA via WhatsApp, coordinate insurance claims effortlessly, and schedule convenient repair drop-off or assistance.",
+    categorySlug: "auto-body-paint",
+    bullets: [
+      "Fast WhatsApp estimate review from your home in NJ",
+      "Computer-matched paint, bumper, dent & rust restoration",
+      "Full insurance claim coordination for New Jersey drivers",
+    ],
+  },
+  {
+    title: "Home Consultation for Buying, Selling, Trade-In & Finance",
+    badge: "Hassle-Free Appraisals",
+    description:
+      "Get a fair-market sale or trade-in evaluation and explore multi-lender auto financing or loan refinancing options right from home anywhere in New Jersey, USA.",
+    categorySlug: "buy-sell-trade-finance",
+    bullets: [
+      "No-haggle vehicle selling & trade-in valuations from home",
+      "All-credit auto loan & car refinancing consultation",
+      "Inspected pre-owned vehicles with full history reports",
+    ],
+  },
+];
 
 export const NJ_REGIONS: NjRegionCoverage[] = [
   {

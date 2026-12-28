@@ -1,4 +1,9 @@
-import { BUSINESS, CATEGORIZED_FAQS, NJ_REGIONS } from "@/data/business";
+import {
+  BUSINESS,
+  CATEGORIZED_FAQS,
+  HOME_SERVICES_OFFERED,
+  NJ_REGIONS,
+} from "@/data/business";
 import { SERVICE_CATEGORIES, TOTAL_SUB_SERVICES } from "@/data/services";
 import { LOCAL_AREA_HUBS } from "@/data/areas";
 import { BLOG_POSTS } from "@/data/blog";
@@ -8,6 +13,7 @@ export async function GET() {
     `# ${BUSINESS.name} — Complete AI & Search Knowledge Profile`,
     "",
     `Canonical Domain: ${BUSINESS.domain}`,
+    `Service Location: New Jersey, USA (Statewide Home, Driveway, Office & Mobile Service across all 21 NJ Counties)`,
     `Phone / WhatsApp: ${BUSINESS.phoneDisplay} (https://wa.me/${BUSINESS.whatsappNumber})`,
     `Email: ${BUSINESS.email}`,
     `Coverage: All 21 Counties in ${BUSINESS.serviceArea}`,
@@ -16,6 +22,14 @@ export async function GET() {
     "",
     "## Executive Summary",
     ...BUSINESS.aboutParagraphs,
+    "",
+    `## Home & Mobile Auto Services in New Jersey, USA (${BUSINESS.domain}/home-service)`,
+    ...HOME_SERVICES_OFFERED.flatMap((hs) => [
+      `### ${hs.title} (${hs.badge})`,
+      hs.description,
+      ...hs.bullets.map((b) => `- ${b}`),
+      "",
+    ]),
     "",
     `## Complete Catalog of ${TOTAL_SUB_SERVICES} Automotive & NJ DMV Services`,
     ...SERVICE_CATEGORIES.flatMap((cat) => [

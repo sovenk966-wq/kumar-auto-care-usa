@@ -34,6 +34,138 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "home-mobile-auto-service-new-jersey-usa-windshield-keys-dmv",
+    title:
+      "Home & Mobile Auto Service in New Jersey, USA: Doorstep Windshield Repair, Car Keys & DMV Help",
+    excerpt:
+      "Can't make it to a shop? Discover how Kumar Auto Care USA brings mobile auto glass replacement, on-site laser car key making, lockout rescue, and remote NJ DMV paperwork support straight to your home or office in New Jersey, USA.",
+    publishedAt: "2026-12-28",
+    updatedAt: "2026-12-28",
+    readTime: "6 min read",
+    categoryName: "Auto Glass Repair & Replacement",
+    categorySlug: "auto-glass",
+    image: "/images/service-auto-glass.jpg",
+    imageAlt:
+      "Mobile automotive technician servicing a vehicle windshield at a customer location in New Jersey, USA",
+    targetAreaLabel: "Location: New Jersey, USA (Statewide Home Service)",
+    quickAnswer:
+      "Kumar Auto Care USA provides convenient Home & Mobile Auto Services across all 21 counties in New Jersey, USA — including driveway and office windshield chip repair & OEM auto glass replacement, on-site car key cutting & smart key fob programming, emergency vehicle lockout assistance, from-home NJ DMV title & registration paperwork support, and remote collision/trade-in estimates. Book online via WhatsApp at 848-283-1221.",
+    keyTakeaways: [
+      "Service Location: New Jersey, USA — covering Central NJ, North NJ, and South NJ directly at your home, apartment, or workplace.",
+      "Mobile auto glass repairs (<30 mins for small chips) and full windshield replacements eliminate unsafe driving with cracked glass.",
+      "On-site car key cutting and push-to-start fob programming save expensive dealership towing fees.",
+      "Remote NJ DMV document review and collision photo estimates let you start paperwork from home.",
+    ],
+    table: {
+      caption: "Home & Mobile Automotive Services Available in New Jersey, USA",
+      headers: [
+        "Service Division",
+        "At-Home / Mobile Capability in NJ",
+        "How to Book",
+      ],
+      rows: [
+        [
+          "Mobile Auto Glass",
+          "Driveway/office chip repair & OEM windshield/side/rear glass install",
+          "Select Auto Glass + Home Service on WhatsApp",
+        ],
+        [
+          "Mobile Car Key Making",
+          "On-site laser key cutting, smart key fobs, lockouts & broken key removal",
+          "Share Vehicle Year/Make/Model + NJ Location",
+        ],
+        [
+          "NJ DMV Paperwork",
+          "From-home document pre-check for titles, registrations & out-of-state transfers",
+          "Select DMV Services & confirm checklist via WhatsApp",
+        ],
+        [
+          "Auto Body & Vehicle Sales",
+          "Remote photo collision estimates + hassle-free car sale/finance consultation",
+          "Select repair or buy/sell option online",
+        ],
+      ],
+    },
+    sections: [
+      {
+        heading: "Why New Jersey Drivers Prefer Doorstep & Mobile Auto Care",
+        paragraphs: [
+          "Between busy work schedules, family commitments, and heavy traffic across Route 1, I-287, the Garden State Parkway, and the New Jersey Turnpike, losing half a day sitting in a waiting room or towing an immobilized vehicle is a major disruption.",
+          "Operating across our service location in New Jersey, USA, Kumar Auto Care USA brings 20+ years of trusted automotive craftsmanship directly to you whenever on-site mobile service or from-home paperwork preparation can save you a trip.",
+        ],
+      },
+      {
+        heading: "How to Schedule Home Service Anywhere in New Jersey, USA",
+        paragraphs: [
+          "Booking doorstep assistance takes under 60 seconds on kumarautocareusa.com:",
+        ],
+        bullets: [
+          "Choose your division or open /home-service",
+          "Tap the specific service(s) you need",
+          "Select 'Home / Mobile Service (At My NJ Location)' and enter your NJ city or ZIP code",
+          "Tap Continue to send your pre-filled booking straight to 848-283-1221 on WhatsApp",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is your service location for mobile and home auto care?",
+        answer:
+          "Our service location is New Jersey, USA — covering all 21 NJ counties including Middlesex, Essex, Hudson, Union, Bergen, Monmouth, Ocean, Mercer, Somerset, Passaic, Morris, Burlington, and Camden Counties.",
+      },
+      {
+        question: "Is there an extra login required to book home service?",
+        answer:
+          "No login or upfront online payment is required. Select your services online and confirm your New Jersey home or office time slot directly with our team on WhatsApp at 848-283-1221.",
+      },
+    ],
+  },
+  {
+    slug: "mobile-car-key-making-windshield-repair-at-home-office-nj",
+    title:
+      "At-Home Car Key Programming & Mobile Windshield Service Anywhere in New Jersey, USA",
+    excerpt:
+      "Locked out in your driveway, lost your only push-to-start smart key fob, or woke up to a cracked windshield in New Jersey? Here is how on-site mobile technicians solve it without a tow.",
+    publishedAt: "2026-12-28",
+    updatedAt: "2026-12-28",
+    readTime: "5 min read",
+    categoryName: "Car Key Making",
+    categorySlug: "car-key-making",
+    image: "/images/service-car-keys.jpg",
+    imageAlt:
+      "Smart push-to-start car key fobs, laser-cut blades, and mobile key programming tablet in New Jersey, USA",
+    targetAreaLabel: "Location: New Jersey, USA (Home & Office Dispatch)",
+    quickAnswer:
+      "When you lose your car keys or suffer a cracked windshield at home or work in New Jersey, USA, you do not need to pay for a tow truck. Kumar Auto Care USA dispatches mobile auto glass and automotive key specialists directly to your New Jersey location for on-site smart key fob programming, lockout rescue, <30-minute chip repairs, and OEM windshield replacements (848-283-1221).",
+    keyTakeaways: [
+      "Skip the $150–$300 dealership tow when all keys are lost — mobile programming pairs new transponder/smart fobs right in your driveway.",
+      "Driving with a cracked windshield in New Jersey is a safety hazard; mobile glass service replaces OEM glass at your home or office.",
+      "Available Monday–Saturday across Central, Northern, and Southern New Jersey, USA.",
+    ],
+    sections: [
+      {
+        heading: "No Tow Truck Needed When Your Car Is Stuck in Your NJ Driveway",
+        paragraphs: [
+          "Many drivers assume that losing a modern push-button smart key fob means towing the locked vehicle to a franchise dealership and waiting days for a replacement. In reality, professional mobile automotive key equipment cuts precision laser blades and pairs new smart fobs and immobilizer transponders right where your car is parked.",
+          "Whether your vehicle is parked at home in Edison, Woodbridge, Newark, Jersey City, Freehold, Toms River, Princeton, or Cherry Hill, Kumar Auto Care USA gets you back behind the wheel fast.",
+        ],
+      },
+      {
+        heading: "Combine Mobile Auto Glass & Insurance Claim Convenience at Home",
+        paragraphs: [
+          "Similarly, our Mobile Glass Service lets you keep working from home or your New Jersey office while certified technicians repair highway rock chips or install OEM-quality front, side, or rear auto glass — complete with insurance claim support.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What details should I include when requesting mobile car key or glass service in New Jersey?",
+        answer:
+          "Include your vehicle's Year, Make, and Model (e.g., 2022 Toyota Camry), your city or ZIP code in New Jersey, USA, and whether you need urgent same-day help or a scheduled appointment.",
+      },
+    ],
+  },
+  {
     slug: "out-of-state-car-registration-title-transfer-new-jersey-guide",
     title:
       "How to Transfer an Out-of-State Car Registration & Title to New Jersey (2026 Driver Guide)",

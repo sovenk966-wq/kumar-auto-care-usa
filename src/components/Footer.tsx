@@ -242,7 +242,21 @@ export function Footer() {
 
         {/* Bottom Legal & Copyright Strip */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 md:flex-row">
-          <p>© 2026 {BUSINESS.name}. All rights reserved.</p>
+          <div className="flex flex-col items-center gap-1.5 sm:flex-row sm:gap-3">
+            <p>© 2026 {BUSINESS.name}. All rights reserved.</p>
+            <span className="hidden text-slate-600 sm:inline">·</span>
+            <p>
+              Created by{" "}
+              <a
+                href="https://codeorbit.cloud/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-blue-400 transition-colors hover:text-blue-300"
+              >
+                codeorbit.cloud
+              </a>
+            </p>
+          </div>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link
               href="/privacy-policy"

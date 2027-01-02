@@ -27,8 +27,8 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${category.headline} in New Jersey | Book Online`,
-    description: `${category.intro} Select from ${category.services.length} services and confirm directly on WhatsApp (${BUSINESS.phoneDisplay}).`,
+    title: `${category.headline} in NJ · Mobile & Same-Day | Call ${BUSINESS.phoneDisplay}`,
+    description: `${category.intro} Fast NJ service — call ${BUSINESS.phoneDisplay} for a free quote or book online via WhatsApp/SMS.`,
     alternates: {
       canonical: `/services/${category.slug}`,
     },
@@ -161,17 +161,17 @@ export default async function ServiceCategoryPage({
                 {category.intro}
               </p>
 
-              <div className="mt-4 hidden flex-wrap items-center gap-3 sm:flex">
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
                 <a
                   href={`tel:${BUSINESS.phoneTel}`}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-xs font-bold text-slate-900 shadow-2xs hover:border-blue-300 sm:text-sm"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-700 px-4 text-xs font-extrabold text-white shadow-sm hover:bg-blue-800 sm:text-sm"
                 >
-                  <Phone className="h-4 w-4 text-blue-700" />
-                  <span>Call {BUSINESS.phoneDisplay}</span>
+                  <Phone className="h-4 w-4 shrink-0" />
+                  <span>Call {BUSINESS.phoneDisplay} (Free Quote)</span>
                 </a>
-                <span className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 text-xs font-bold text-slate-700">
+                <span className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs font-bold text-slate-700">
                   <Clock className="h-4 w-4 text-blue-700" />
-                  <span>{category.services.length} Selectable Services</span>
+                  <span>{category.services.length} Services · Home &amp; In-Shop</span>
                 </span>
               </div>
             </div>

@@ -168,9 +168,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "out-of-state-car-registration-title-transfer-new-jersey-guide",
     title:
-      "How to Transfer an Out-of-State Car Registration & Title to New Jersey (2026 Driver Guide)",
+      "How to Transfer Out-of-State Car Registration & Title to NJ (2026 Checklist)",
     excerpt:
-      "Moving to New Jersey from NY, PA, or another state? Learn what documents you need for an NJ title and registration transfer — and how Kumar Auto Care USA saves you hours of DMV paperwork stress.",
+      "Moving to New Jersey? See the exact NJ title & registration transfer checklist — or call 848-283-1221 for fast, hassle-free NJ DMV paperwork assistance across all 21 counties.",
     publishedAt: "2026-12-15",
     updatedAt: "2026-12-27",
     readTime: "6 min read",

@@ -17,6 +17,7 @@ import {
 import { BUSINESS } from "@/data/business";
 import { SERVICE_CATEGORIES } from "@/data/services";
 import {
+  buildServiceSmsUrl,
   buildServiceWhatsAppUrl,
   formatServiceBookingMessage,
 } from "@/lib/whatsapp";
@@ -50,6 +51,7 @@ export function BookingWizard() {
   const [notes, setNotes] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+  const [submittedSmsUrl, setSubmittedSmsUrl] = useState<string | null>(null);
   const [submittedMessage, setSubmittedMessage] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -138,6 +140,7 @@ export function BookingWizard() {
 
     const url = buildServiceWhatsAppUrl(payload);
     setSubmittedUrl(url);
+    setSubmittedSmsUrl(buildServiceSmsUrl(payload));
     setSubmittedMessage(formatServiceBookingMessage(payload));
     setCopied(false);
     window.open(url, "_blank", "noopener,noreferrer");
@@ -631,31 +634,48 @@ export function BookingWizard() {
               />
             </div>
 
-            <button
-              type="submit"
-              className="flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-blue-700 px-5 text-base font-extrabold text-white shadow-lg shadow-blue-900/20 transition-all hover:bg-blue-800 cursor-pointer"
-            >
-              <WhatsAppIcon className="h-5 w-5" />
-              <span>Continue to WhatsApp</span>
-              <ArrowRight className="h-4.5 w-4.5" />
-            </button>
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <a
+                href={`tel:${BUSINESS.phoneTel}`}
+                className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#0B1220] px-4 text-sm font-extrabold text-white shadow-sm hover:bg-slate-800"
+              >
+                <Phone className="h-4.5 w-4.5 text-blue-400" />
+                <span>Call {BUSINESS.phoneDisplay}</span>
+              </a>
+              <button
+                type="submit"
+                className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-blue-700 px-4 text-sm font-extrabold text-white shadow-lg shadow-blue-900/20 transition-all hover:bg-blue-800 cursor-pointer"
+              >
+                <WhatsAppIcon className="h-4.5 w-4.5" />
+                <span>Send on WhatsApp</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
 
             {submittedUrl && (
               <div className="space-y-2.5 rounded-2xl border border-blue-200 bg-blue-50/80 p-4">
                 <div className="flex items-center gap-2 text-sm font-bold text-slate-950">
                   <CheckCircle2 className="h-4.5 w-4.5 text-blue-700" />
-                  <span>WhatsApp request ready!</span>
+                  <span>Request ready — choose WhatsApp or Text / SMS:</span>
                 </div>
-                <div className="flex gap-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   <a
                     href={submittedUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0B1220] px-3 text-xs font-bold text-white"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-blue-700 px-3 text-xs font-bold text-white"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     <span>Open WhatsApp</span>
                   </a>
+                  {submittedSmsUrl && (
+                    <a
+                      href={submittedSmsUrl}
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-[#0B1220] px-3 text-xs font-bold text-white"
+                    >
+                      <span>Send via Text / SMS</span>
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={handleCopy}

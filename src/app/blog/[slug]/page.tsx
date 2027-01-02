@@ -4,18 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowRight,
-  Calendar,
   CheckCircle2,
   ChevronRight,
   Clock,
   MapPin,
   Phone,
   Sparkles,
+  ArrowRight,
+  Calendar,
 } from "lucide-react";
 import { BUSINESS } from "@/data/business";
 import { BLOG_POSTS, getBlogPostBySlug } from "@/data/blog";
-import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { buildGeneralSmsUrl, buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
@@ -208,6 +208,43 @@ export default async function BlogPostPage({
               {post.readTime}
             </span>
           </div>
+
+          {/* Immediate Above-the-Fold Call & Quote Conversion Bar for Search Visitors */}
+          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-blue-200 bg-blue-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-display text-sm font-extrabold text-slate-950 sm:text-base">
+                Need {post.categoryName} in New Jersey Today?
+              </p>
+              <p className="text-xs text-slate-600">
+                Speak directly with our NJ team — fast estimates &amp; mobile
+                service available.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={`tel:${BUSINESS.phoneTel}`}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 text-xs font-extrabold text-white shadow-sm hover:bg-blue-800 sm:text-sm"
+              >
+                <Phone className="h-4 w-4 shrink-0" />
+                <span>Call {BUSINESS.phoneDisplay}</span>
+              </a>
+              <a
+                href={buildGeneralSmsUrl(
+                  `Hello ${BUSINESS.name}, I saw your ${post.categoryName} guide and need help in New Jersey.`
+                )}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-extrabold text-slate-900 hover:border-blue-300"
+              >
+                Text / SMS
+              </a>
+              <Link
+                href={`/services/${post.categorySlug}#booking-flow`}
+                className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-xl bg-[#0B1220] px-3.5 text-xs font-extrabold text-white hover:bg-slate-800"
+              >
+                <span>Book Online</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -342,9 +379,16 @@ export default async function BlogPostPage({
             {BUSINESS.phoneDisplay} on WhatsApp.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={`tel:${BUSINESS.phoneTel}`}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-extrabold text-white hover:bg-blue-500"
+            >
+              <Phone className="h-4 w-4" />
+              <span>Call {BUSINESS.phoneDisplay} Now</span>
+            </a>
             <Link
-              href={`/services/${post.categorySlug}`}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-bold text-white hover:bg-blue-500"
+              href={`/services/${post.categorySlug}#booking-flow`}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-slate-950"
             >
               <span>Select {post.categoryName}</span>
               <ArrowRight className="h-4 w-4" />
@@ -353,17 +397,10 @@ export default async function BlogPostPage({
               href={buildGeneralWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-slate-950"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 text-sm font-bold text-white hover:bg-white/20"
             >
-              <WhatsAppIcon className="h-4.5 w-4.5 text-blue-700" />
-              <span>WhatsApp {BUSINESS.phoneDisplay}</span>
-            </a>
-            <a
-              href={`tel:${BUSINESS.phoneTel}`}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 text-sm font-bold text-white hover:bg-white/10"
-            >
-              <Phone className="h-4 w-4 text-blue-400" />
-              <span>Call {BUSINESS.phoneDisplay}</span>
+              <WhatsAppIcon className="h-4.5 w-4.5 text-blue-400" />
+              <span>WhatsApp</span>
             </a>
           </div>
         </section>

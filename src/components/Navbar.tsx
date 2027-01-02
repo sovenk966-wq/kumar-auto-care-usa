@@ -103,9 +103,9 @@ export function Navbar() {
             </a>
             <a
               href={`tel:${BUSINESS.phoneTel}`}
-              className="inline-flex items-center gap-1.5 font-semibold text-white transition-colors hover:text-blue-300"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 font-bold text-white transition-colors hover:text-blue-300"
             >
-              <Phone className="h-3.5 w-3.5 text-blue-400" />
+              <Phone className="h-3.5 w-3.5 shrink-0 text-blue-400" />
               <span>{BUSINESS.phoneDisplay}</span>
             </a>
           </div>
@@ -335,13 +335,21 @@ export function Navbar() {
           </div>
 
           {/* Mobile Right Controls */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-1.5 lg:hidden">
+            <a
+              href={`tel:${BUSINESS.phoneTel}`}
+              aria-label={`Call ${BUSINESS.phoneDisplay}`}
+              className="inline-flex h-10 shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-xl bg-blue-700 px-3 text-xs font-extrabold text-white shadow-xs active:scale-95"
+            >
+              <Phone className="h-3.5 w-3.5 shrink-0" />
+              <span>Call</span>
+            </a>
             <Link
               href="/book"
               onClick={closeAll}
-              className="inline-flex h-10 items-center justify-center rounded-xl bg-blue-700 px-3.5 text-xs font-bold text-white shadow-xs"
+              className="inline-flex h-10 shrink-0 whitespace-nowrap items-center justify-center rounded-xl border border-slate-300 bg-white px-3 text-xs font-extrabold text-slate-900 shadow-2xs"
             >
-              Book Now
+              Book
             </Link>
             <button
               type="button"

@@ -78,6 +78,19 @@ export function buildServiceWhatsAppUrl(
   )}`;
 }
 
+export function buildServiceSmsUrl(payload: ServiceWhatsAppPayload): string {
+  return `sms:+${BUSINESS.whatsappNumber}?&body=${encodeURIComponent(
+    formatServiceBookingMessage(payload)
+  )}`;
+}
+
+export function buildGeneralSmsUrl(customMessage?: string): string {
+  const text =
+    customMessage?.trim() ||
+    `Hello ${BUSINESS.name}, I need automotive / DMV service in New Jersey, USA. Please call or text me back.`;
+  return `sms:+${BUSINESS.whatsappNumber}?&body=${encodeURIComponent(text)}`;
+}
+
 export function formatContactWhatsAppMessage(
   payload: ContactWhatsAppPayload
 ): string {

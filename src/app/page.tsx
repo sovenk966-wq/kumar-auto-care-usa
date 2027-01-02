@@ -106,11 +106,18 @@ export default function HomePage() {
                 ))}
               </div>
 
-              {/* Dual Primary Actions */}
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              {/* Primary Call + Service + WhatsApp Actions (Call #1 for US Leads) */}
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a
+                  href={`tel:${BUSINESS.phoneTel}`}
+                  className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl bg-blue-700 px-6 text-base font-extrabold text-white shadow-lg shadow-blue-900/20 transition-all hover:bg-blue-800 active:scale-[0.98]"
+                >
+                  <Phone className="h-5 w-5 shrink-0" />
+                  <span>Call {BUSINESS.phoneDisplay}</span>
+                </a>
                 <a
                   href="#services"
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-blue-700 px-6 text-base font-extrabold text-white shadow-lg shadow-blue-900/15 transition-all hover:bg-blue-800 active:scale-[0.98]"
+                  className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-2xl bg-[#0B1220] px-6 text-base font-extrabold text-white shadow-sm transition-all hover:bg-slate-800 active:scale-[0.98]"
                 >
                   <span>Select a Service</span>
                   <ArrowRight className="h-4.5 w-4.5" />
@@ -119,10 +126,10 @@ export default function HomePage() {
                   href={buildGeneralWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-2xl border border-slate-300 bg-white px-6 text-base font-extrabold text-slate-950 shadow-2xs transition-all hover:border-blue-300 hover:bg-blue-50/40 active:scale-[0.98]"
+                  className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 text-base font-extrabold text-slate-950 shadow-2xs transition-all hover:border-blue-300 hover:bg-blue-50/40 active:scale-[0.98]"
                 >
                   <WhatsAppIcon className="h-5 w-5 text-blue-700" />
-                  <span>WhatsApp {BUSINESS.phoneDisplay}</span>
+                  <span>WhatsApp</span>
                 </a>
               </div>
 

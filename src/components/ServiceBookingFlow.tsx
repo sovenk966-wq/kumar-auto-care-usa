@@ -19,6 +19,7 @@ import {
 import { BUSINESS } from "@/data/business";
 import { SERVICE_CATEGORIES, type ServiceCategory } from "@/data/services";
 import {
+  buildServiceSmsUrl,
   buildServiceWhatsAppUrl,
   formatServiceBookingMessage,
 } from "@/lib/whatsapp";
@@ -81,6 +82,7 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
   const [notes, setNotes] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+  const [submittedSmsUrl, setSubmittedSmsUrl] = useState<string | null>(null);
   const [submittedMessage, setSubmittedMessage] = useState<string>("");
   const [copied, setCopied] = useState(false);
 
@@ -179,9 +181,11 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
     };
 
     const whatsappUrl = buildServiceWhatsAppUrl(payload);
+    const smsUrl = buildServiceSmsUrl(payload);
     const formattedMessage = formatServiceBookingMessage(payload);
 
     setSubmittedUrl(whatsappUrl);
+    setSubmittedSmsUrl(smsUrl);
     setSubmittedMessage(formattedMessage);
     setCopied(false);
 
@@ -732,21 +736,27 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                 />
               </div>
 
-              <button
-                type="submit"
-                className="flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-2xl bg-blue-700 px-5 text-base font-extrabold text-white shadow-lg shadow-blue-900/20 transition-all hover:bg-blue-800 active:scale-[0.99] cursor-pointer"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                <span>{category.ctaButtonText}</span>
-                <ArrowRight className="h-4.5 w-4.5" />
-              </button>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <a
+                  href={`tel:${BUSINESS.phoneTel}`}
+                  className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#0B1220] px-4 text-sm font-extrabold text-white shadow-sm transition-all hover:bg-slate-800"
+                >
+                  <Phone className="h-4.5 w-4.5 text-blue-400" />
+                  <span>Call {BUSINESS.phoneDisplay}</span>
+                </a>
+                <button
+                  type="submit"
+                  className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-blue-700 px-4 text-sm font-extrabold text-white shadow-lg shadow-blue-900/20 transition-all hover:bg-blue-800 active:scale-[0.99] cursor-pointer"
+                >
+                  <WhatsAppIcon className="h-4.5 w-4.5" />
+                  <span>Send on WhatsApp</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
 
               <p className="text-center text-[11px] leading-relaxed text-slate-500">
-                Continues directly to WhatsApp{" "}
-                <strong className="text-slate-700">
-                  {BUSINESS.phoneDisplay}
-                </strong>{" "}
-                with your selected service(s) pre-filled. No upfront payment.
+                Call directly or send your pre-filled request via WhatsApp or
+                SMS to <strong className="text-slate-700">{BUSINESS.phoneDisplay}</strong>.
               </p>
 
               {submittedUrl && (
@@ -755,28 +765,37 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" />
                     <div>
                       <p className="text-sm font-extrabold text-slate-950">
-                        Your WhatsApp request is ready!
+                        Your booking message is ready!
                       </p>
                       <p className="mt-0.5 text-xs text-slate-600">
-                        If WhatsApp didn&apos;t open automatically, tap below or
-                        copy the formatted message.
+                        Don&apos;t use WhatsApp? Tap{" "}
+                        <strong>Send via Text / SMS</strong> or call{" "}
+                        <strong>{BUSINESS.phoneDisplay}</strong> directly.
                       </p>
                     </div>
                   </div>
-                  <div className="flex flex-col gap-2 sm:flex-row">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <a
                       href={submittedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#0B1220] px-4 text-xs font-bold text-white hover:bg-blue-700"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-blue-700 px-3 text-xs font-bold text-white hover:bg-blue-800"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
-                      <span>Open WhatsApp Manually</span>
+                      <span>Open WhatsApp</span>
                     </a>
+                    {submittedSmsUrl && (
+                      <a
+                        href={submittedSmsUrl}
+                        className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-[#0B1220] px-3 text-xs font-bold text-white hover:bg-slate-800"
+                      >
+                        <span>Send via Text / SMS</span>
+                      </a>
+                    )}
                     <button
                       type="button"
                       onClick={handleCopyMessage}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-white px-4 text-xs font-bold text-slate-900 hover:bg-blue-50 cursor-pointer"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-white px-3 text-xs font-bold text-slate-900 hover:bg-blue-50 cursor-pointer"
                     >
                       <Copy className="h-3.5 w-3.5" />
                       <span>{copied ? "Copied!" : "Copy Message"}</span>
@@ -784,16 +803,6 @@ export function ServiceBookingFlow({ category }: ServiceBookingFlowProps) {
                   </div>
                 </div>
               )}
-
-              <div className="border-t border-slate-100 pt-3 text-center">
-                <a
-                  href={`tel:${BUSINESS.phoneTel}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-blue-700"
-                >
-                  <Phone className="h-3.5 w-3.5 text-blue-700" />
-                  <span>Prefer to call? Dial {BUSINESS.phoneDisplay}</span>
-                </a>
-              </div>
             </form>
           </div>
         </div>
